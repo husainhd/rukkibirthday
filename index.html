@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruqsain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, tender, premium — a private invitation, not a game.
+   IDEA: a midnight-blue keepsake box that opens letter by letter onto her twentieth birthday.
+   PICTURE: the 3D court (Queen in blue rida, Husain bowing) behind a cinematic gold reveal; seasonal 2027 months.
+   COLOUR and TYPE: midnight #070e24, her blue #5b8cff, gold #e8c27a; Cormorant Garamond light for display, Manrope for text.
+   LAYOUT: one centred column, generous air, hairline gold rules; chapters fade, the day page scrolls. */
+:root{color-scheme:dark;--bg:#070e24;--bg2:#0c1838;--ink:#f3efe6;--mute:#9aa6c8;--gold:#e8c27a;--gold2:#f6e2b3;--blue:#5b8cff;--line:rgba(232,194,122,.28);--glass:rgba(10,20,50,.72)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,9vw,92px);letter-spacing:-.01em}
+h2{font-size:clamp(34px,6vw,58px)}
+h3{font-size:28px;font-weight:400}
+em{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400}
+p{margin:.6em 0}
+.gold{color:var(--gold)}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.rule{width:48px;height:1px;background:var(--gold);margin:22px auto;opacity:.7}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;transition:opacity 1.2s}
+#fallback{position:fixed;inset:0;background:url(img/m04.jpg) center/cover;filter:brightness(.35);display:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+.ch{position:fixed;inset:0;z-index:10;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s;padding:max(20px,env(safe-area-inset-top)) 20px 32px}
+.ch.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+.mid{min-height:100%;display:grid;place-items:center;text-align:center}
+.col{width:min(560px,100%);margin:0 auto}
+button,.btn{font:500 15px Manrope,sans-serif;letter-spacing:.04em;min-height:48px;padding:12px 28px;border-radius:999px;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold2);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background .3s,color .3s,transform .2s}
+button:where(:not(.pz,.mc,.env,.raw)):hover,.btn:hover{background:var(--gold);color:#1a1205}
+button.solid{background:var(--gold);color:#1a1205}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button:active{transform:scale(.98)}
+input{font:400 17px Manrope,sans-serif;width:100%;min-height:52px;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:center;letter-spacing:.06em;border-radius:0}
+input::placeholder,textarea::placeholder{color:#5f6b90}
+.msg{min-height:1.6em;font-size:14px;color:var(--mute);margin:12px 0}
+.shake{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-3px)}}
+.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+/* chapter: name */
+.slots{display:flex;justify-content:center;gap:clamp(4px,1.6vw,14px);margin:6px 0 28px}
+.slot{font:300 clamp(34px,8vw,64px)/1 "Cormorant Garamond",serif;width:1em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(232,194,122,.35);position:relative;padding-bottom:10px}
+.slot::after{content:"";position:absolute;left:15%;right:15%;bottom:0;height:1px;background:rgba(232,194,122,.3)}
+.slot.won{color:var(--gold2);-webkit-text-stroke:0;text-shadow:0 0 22px rgba(232,194,122,.6);animation:pop .9s cubic-bezier(.2,1.4,.4,1)}
+.slot.cur::after{background:var(--gold);height:2px}
+@keyframes pop{0%{transform:translateY(-30px) scale(1.6);opacity:0}100%{transform:none;opacity:1}}
+.qcard{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,40px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.qcard .q{font:400 clamp(26px,5vw,34px)/1.2 "Cormorant Garamond",serif;margin:10px 0 24px}
+.opts{display:grid;gap:10px}
+.opts button{justify-content:flex-start;text-align:left;border-color:rgba(232,194,122,.25);color:var(--ink);font-weight:400;border-radius:16px;padding:14px 20px}
+.opts button:hover{background:rgba(232,194,122,.1);color:var(--ink)}
+.opts button.ok{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.opts button.no{border-color:#c9566d;color:#ffb3c1}
+/* reveal */
+#reveal{background:radial-gradient(ellipse at 50% 45%,rgba(19,38,90,.35) 0%,rgba(5,10,28,.88) 75%);z-index:60;overflow:hidden}
+.rv{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.rname{display:flex;justify-content:center;gap:clamp(2px,1vw,10px)}
+.rname span{font:300 clamp(44px,11vw,120px)/1 "Cormorant Garamond",serif;color:var(--gold2);display:inline-block;opacity:0;transition:transform 1.6s cubic-bezier(.2,.8,.2,1),opacity 1.2s;background:linear-gradient(110deg,#c99a4a 20%,#fff4d6 45%,#e8c27a 60%,#b88a3a 80%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rname.shine span{animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:-300% 0}}
+.r20{font:300 clamp(110px,30vw,260px)/.9 "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1px var(--gold);opacity:0;transition:opacity 1.2s,transform 1.6s;transform:scale(.7)}
+.r20.in{opacity:1;transform:none}
+.hb{font:italic 300 clamp(40px,9vw,88px)/1.05 "Cormorant Garamond",serif;color:var(--ink)}
+.hb span{display:inline-block;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .8s}
+.hb.in span{opacity:1;transform:none}
+.fade{opacity:0;transition:opacity 1.4s}.fade.in{opacity:1}
+#sound{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:14px;background:rgba(7,14,36,.6);z-index:80;min-height:38px;padding:6px 16px;font-size:12px;display:none}
+.fheart{position:fixed;z-index:75;pointer-events:none;transform:translate(-50%,-50%);animation:fh 3s cubic-bezier(.2,.7,.3,1) forwards;text-shadow:0 0 12px rgba(255,143,179,.6)}
+@keyframes fh{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}10%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1.1)}}
+.cake{width:min(340px,82vw);display:block;margin:10px auto;cursor:pointer}
+/* day page */
+#day{padding:0;background:var(--bg)}
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:12px 10px;background:rgba(7,14,36,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,194,122,.12)}
+.nav a:first-child{margin-left:auto}.nav a:last-child{margin-right:auto}
+.nav a{flex:none;color:var(--mute);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.nav a:hover{color:var(--gold2)}
+.sec{padding:clamp(64px,10vw,120px) 20px;border-bottom:1px solid rgba(232,194,122,.08)}
+.sec .head{text-align:center;margin-bottom:clamp(36px,6vw,64px)}
+.reveal-up{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal-up.vis{opacity:1;transform:none}
+/* timeline */
+.tl{position:relative;width:min(980px,100%);margin:0 auto}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--line) 5%,var(--line) 95%,transparent)}
+.ti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-bottom:72px;position:relative}
+.ti::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:var(--gold);transform:translate(-50%,-50%);box-shadow:0 0 0 6px rgba(232,194,122,.12)}
+.ti:nth-child(even) .ph{order:2}
+.ph{border-radius:20px;overflow:hidden;background:#0b1430;aspect-ratio:3/4;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.tnote .when{font:italic 400 24px "Cormorant Garamond",serif;color:var(--gold)}
+textarea{width:100%;min-height:120px;resize:vertical;font:400 17px/1.6 "Cormorant Garamond",serif;color:var(--ink);background:rgba(255,255,255,.03);border:1px solid rgba(232,194,122,.2);border-radius:16px;padding:14px 16px;margin-top:10px}
+.saved{font-size:12px;color:var(--mute);height:1.2em}
+/* video & letter */
+.vbox{width:min(820px,100%);margin:0 auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:24px;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(circle at 50% 40%,#122453,#0a1430)}
+.vbox video{width:100%;height:100%;border-radius:24px;background:#000}
+.letter{width:min(680px,100%);margin:0 auto;background:#f7f1e3;color:#2a2340;border-radius:4px;padding:clamp(28px,7vw,72px);font:400 clamp(19px,2.4vw,22px)/1.75 "Cormorant Garamond",serif;box-shadow:0 40px 90px rgba(0,0,0,.55);white-space:pre-wrap;position:relative}
+.letter::before{content:"";position:absolute;inset:12px;border:1px solid rgba(160,120,50,.25);pointer-events:none}
+.letter .sig{text-align:right;font-style:italic;margin-top:24px}
+/* promises */
+.prom{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;width:min(1080px,100%);margin:0 auto}
+.pr{position:relative;flex-direction:column;align-items:flex-start;text-align:left;min-height:132px;border-radius:18px;border-color:rgba(232,194,122,.22);color:var(--ink);font-weight:400;font-size:15px;line-height:1.45;padding:18px;letter-spacing:0}
+.pr:hover{background:rgba(232,194,122,.08);color:var(--ink)}
+.pr .n{font:italic 400 22px "Cormorant Garamond",serif;color:var(--gold)}
+.pr.used{opacity:.45}
+.pr.used .n::after{content:"  · redeemed";font:400 12px Manrope;color:var(--mute)}
+/* calendar */
+.lock{width:min(520px,100%);margin:0 auto;text-align:center}
+.prog{height:1px;background:rgba(232,194,122,.2);margin:18px 0}
+.prog i{display:block;height:1px;background:var(--gold);width:0;transition:width .6s}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;width:min(1080px,100%);margin:0 auto 56px}
+.keys a{justify-content:space-between;border-radius:16px;border-color:rgba(232,194,122,.22);color:var(--ink);font-weight:400;letter-spacing:0;font-size:14px}
+.keys a span:last-child{color:var(--gold);font-size:12px;white-space:nowrap}
+.months{display:grid;gap:28px;width:min(1080px,100%);margin:0 auto}
+.mo{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(18px,3vw,32px);border-radius:28px;background:var(--mbg,#0b1533);overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.mo canvas.season{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.mo>*{position:relative;z-index:1}
+.mo .ph{aspect-ratio:3/4;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.mo .ph{position:relative}.mo .ph .bgb{position:absolute;inset:-10%;background-size:cover;background-position:center;filter:blur(18px) brightness(.5)}
+.mo .ph img{position:relative}
+.mname{font:300 clamp(44px,7vw,72px)/1 "Cormorant Garamond",serif;color:var(--mink,var(--ink))}
+.mseason{font-size:13px;color:var(--mute);margin:6px 0 18px}
+.g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:14px}
+.g7 .h{font-size:11px;color:var(--mute);letter-spacing:.1em;padding-bottom:6px}
+.g7 .d{padding:7px 0;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.g7 .k{background:var(--gold);color:#1a1205;font-weight:600;box-shadow:0 0 18px rgba(232,194,122,.5)}
+.mnotes{margin-top:16px;font:italic 400 19px/1.4 "Cormorant Garamond",serif;color:var(--gold2)}
+.wp{margin-top:16px;min-height:40px;font-size:13px;padding:8px 18px}
+.mo.nov{border:1px solid var(--gold);box-shadow:0 0 0 1px rgba(232,194,122,.3),0 0 80px rgba(232,194,122,.25)}
+.mo.nov .mname{background:linear-gradient(110deg,#c99a4a 20%,#fff4d6 45%,#e8c27a 60%,#b88a3a 80%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
+.mo.nov .k{width:auto;transform:scale(1.25);background:radial-gradient(circle,#fff4d6,#e8c27a);animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 30px 6px rgba(246,226,179,.8)}}
+.crown{width:54px;height:40px;display:block;margin-bottom:6px}
+#viewer{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:none;place-items:center;padding:16px;text-align:center}
+#viewer.on{display:grid}#viewer img{max-height:76vh;max-width:100%;border-radius:12px}
+.gname{font-size:clamp(30px,6vw,40px);margin-top:8px}
+.qcard .q{font-size:clamp(22px,4.5vw,28px);margin:8px 0 18px}
+.scr{font:300 clamp(30px,9vw,46px)/1.1 "Cormorant Garamond",serif;letter-spacing:.18em;color:var(--blue);margin:10px 0;word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.row2 button.ok{background:var(--gold);color:#1a1205}.row2 button.no{border-color:#c9566d;color:#ffb3c1}
+.timer{font:300 44px/1 "Cormorant Garamond",serif;color:var(--gold2);margin:6px 0}
+#catch{width:100%;height:340px;display:block;border-radius:18px;background:linear-gradient(#0e1c46,#081230);border:1px solid rgba(232,194,122,.15);touch-action:none}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mc{aspect-ratio:3/4;border-radius:12px;padding:0;min-height:0;border:1px solid rgba(232,194,122,.3);background:linear-gradient(150deg,#13265a,#0a1636);overflow:hidden;position:relative}
+.mc::after{content:"R";font:300 26px "Cormorant Garamond",serif;color:var(--gold)}
+.mc:hover{background:linear-gradient(150deg,#1a3070,#0d1b42)}
+.mc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.mc.up img{display:block}.mc.up::after{content:""}
+.mc.got{border-color:var(--gold);box-shadow:0 0 14px rgba(232,194,122,.5)}
+.order{display:grid;gap:8px;text-align:left}
+.order button{justify-content:flex-start;border-color:rgba(232,194,122,.25);color:var(--ink);font-weight:400;border-radius:16px;letter-spacing:0}
+.order button:hover{background:rgba(232,194,122,.1);color:var(--ink)}
+.order .n{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1a1205;display:grid;place-items:center;flex:none;font-size:13px;visibility:hidden}
+.order button.picked{border-color:var(--gold)}.order button.picked .n{visibility:visible}
+.puz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border-radius:16px;overflow:hidden;background:var(--gold)}
+.pz{aspect-ratio:1;padding:0;min-height:0;border-radius:0;border:0;background-image:url(img/puzzle.jpg);background-size:300% 300%}
+.pz:hover{background-color:transparent}.pz.sel{outline:3px solid var(--blue);outline-offset:-3px}
+.glass{background:rgba(7,14,36,.78);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,6vw,48px) clamp(22px,5vw,44px);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#gate h1{font-size:clamp(44px,8vw,72px)}
+.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;width:min(980px,100%);margin:0 auto}
+.cnt{border:1px solid var(--line);border-radius:24px;padding:28px 20px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(91,140,255,.12),transparent 70%)}
+.cnt .big{font:300 clamp(64px,14vw,110px)/1 "Cormorant Garamond",serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.cnt .units{display:flex;justify-content:center;gap:clamp(14px,4vw,28px);margin-top:12px;font-variant-numeric:tabular-nums}
+.cnt .units b{display:block;font:400 26px "Cormorant Garamond",serif;color:var(--ink)}.cnt .units span{font-size:11px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}
+.envs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;width:min(1080px,100%);margin:0 auto}
+.env{position:relative;flex-direction:column;min-height:170px;border-radius:14px;border:1px solid rgba(232,194,122,.35);background:linear-gradient(160deg,#f7f1e3,#eadfc6);color:#3a2d18;font:italic 400 22px/1.2 "Cormorant Garamond",serif;letter-spacing:0;overflow:hidden;padding:56px 16px 20px}
+.env::before{content:"";position:absolute;left:0;right:0;top:0;height:60px;background:linear-gradient(160deg,#efe4cb,#e2d2ad);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .6s;transform-origin:top}
+.env::after{content:"";position:absolute;left:50%;top:44px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0566f,#9e1f3a)}
+.env:hover{background:linear-gradient(160deg,#fbf6ea,#efe5cf);color:#3a2d18}
+.env.read{opacity:.75}.env.read::after{background:#c9b48a}
+.envread{position:fixed;inset:0;z-index:85;display:none;place-items:center;padding:20px;background:rgba(4,8,22,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.envread.on{display:grid}.envread .letter{animation:rise .7s both;max-height:84vh;overflow:auto}
+.sky{position:relative;height:min(70vh,560px);background:radial-gradient(ellipse at 50% 120%,#1b2f6b 0%,#070e24 60%);overflow:hidden;border-top:1px solid rgba(232,194,122,.1);border-bottom:1px solid rgba(232,194,122,.1)}
+#skyc{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+.wishf{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,90%);text-align:center;display:none;background:rgba(7,14,36,.85);border:1px solid var(--line);border-radius:24px;padding:26px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.wishf.on{display:block;animation:rise .5s both}
+.skyhint{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:13px;color:var(--mute);margin:0;pointer-events:none}
+button:where(.raw){all:unset;box-sizing:border-box;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent}
+button.raw:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mchips{display:flex;gap:6px;padding:0 16px 8px;margin:-20px 0 8px;scrollbar-width:none}
+.mchips a{flex:none;font-size:13px;color:var(--gold2);border:1px solid rgba(232,194,122,.3);border-radius:99px;padding:7px 14px;text-decoration:none}
+.gch{position:relative;padding:0 10px 56px}
+.gband{position:relative;margin:0 -10px 14px;padding:56px 20px 22px;background:var(--mbg);overflow:hidden;text-align:center}
+.gband canvas.season{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gband>*:not(canvas){position:relative;z-index:1}
+.gname2{font:300 clamp(56px,15vw,104px)/1 "Cormorant Garamond",serif;color:var(--ink);margin:8px 0 6px}
+.ghero{width:min(560px,100%);margin:22px auto 0;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.ghero img{width:100%;max-height:72vh;object-fit:contain;background:rgba(0,0,0,.25);display:block}
+.gsub{font:italic 400 24px "Cormorant Garamond",serif;color:var(--gold);text-align:center;margin:26px 0 12px}
+.gg{columns:2;column-gap:8px;width:min(1100px,100%);margin:0 auto}
+@media(min-width:760px){.gg{columns:3;column-gap:12px}}
+.gi{position:relative;break-inside:avoid;margin:0 0 8px;border-radius:14px;overflow:hidden;width:100%;background:rgba(255,255,255,.04)}
+.gi img,.ghero img{width:100%;height:auto;display:block;opacity:0;filter:blur(12px);transform:scale(1.03);transition:opacity .7s ease,filter .9s ease,transform 1s ease}
+.gi img.ld,.ghero img.ld{opacity:1;filter:none;transform:none}
+.gi:active img{transform:scale(.98)}
+.gi .dot{position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(7,14,36,.6)}
+.mnote{width:min(620px,100%);margin:18px auto 0}
+.gend{text-align:center;font-size:clamp(30px,7vw,44px);font-style:italic;color:var(--mute);margin:70px 0 10px}
+.ldch{background:radial-gradient(ellipse at 50% 0%,#101d47,#050a1c 75%);padding-top:0}
+.clocks{display:flex;justify-content:center;align-items:center;gap:22px;margin:6px 0 22px;text-align:center}
+.clocks b{display:block;white-space:nowrap;font:300 34px/1 "Cormorant Garamond",serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.clocks .sep{color:#ff8fb3;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.35)}}
+.ldrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 18px;scrollbar-width:none}
+.ldrow .gi.phone{flex:none;width:min(62vw,250px);scroll-snap-align:center;border-radius:30px;border:6px solid #1b1f2e;box-shadow:0 20px 50px rgba(0,0,0,.6);margin:0}
+.ldend{text-align:center;font-size:clamp(28px,7vw,42px);line-height:1.2;margin:40px 0 0}
+.lb{position:fixed;inset:0;z-index:88;background:#03060f;display:none;flex-direction:column}
+.lb.on{display:flex;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0}}
+.lbtop{display:flex;justify-content:space-between;align-items:center;padding:max(10px,env(safe-area-inset-top)) 14px 8px;color:var(--mute)}
+.lbtop button{min-height:40px;padding:6px 18px}
+.lbtrack{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbtrack::-webkit-scrollbar,.ldrow::-webkit-scrollbar,.mchips::-webkit-scrollbar{display:none}
+.sl{flex:none;width:100%;height:100%;scroll-snap-align:center;display:grid;place-items:center;padding:4px}
+.sl img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lbp,.lbnx{position:absolute;top:50%;width:44px;height:64px;display:grid!important;place-items:center;font-size:34px;color:#fff;background:rgba(0,0,0,.25);border-radius:12px}
+.lbp{left:6px}.lbnx{right:6px}
+@media(hover:none){.lbp,.lbnx{display:none!important}}
+.lbnote{padding:8px 14px max(12px,env(safe-area-inset-bottom));background:#070c1c}
+.lbnote textarea{min-height:52px;margin:0;font-size:17px}
+.vinyl{position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:60;width:58px;height:58px;border-radius:50%;display:none!important;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#day.on~.vinyl,.vinyl[style*="grid"]{display:grid!important}
+.vinyl .disc{width:58px;height:58px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1d1d1d 2px 4px);display:grid;place-items:center;border:2px solid var(--gold)}
+.vinyl .lab{width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1a1205;font:700 8px Manrope;display:grid;place-items:center}
+.vinyl.spin .disc{animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nowp{position:fixed;left:82px;bottom:max(26px,calc(env(safe-area-inset-bottom) + 12px));z-index:60;background:rgba(7,14,36,.9);border:1px solid var(--line);color:var(--ink);font-size:13px;padding:8px 14px;border-radius:99px;opacity:0;transform:translateX(-10px);transition:.5s;pointer-events:none}
+.nowp.on{opacity:1;transform:none}
+.tl2{position:relative;width:min(1000px,100%);margin:0 auto;padding:10px 16px 40px}
+.tl2::before{content:"";position:absolute;top:0;bottom:0;left:27px;width:1px;background:linear-gradient(transparent,var(--line) 4%,var(--line) 96%,transparent)}
+.tc{position:relative;padding-left:34px;margin-bottom:34px}
+.tdot{position:absolute;left:6px;top:28px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(232,194,122,.14),0 0 18px rgba(232,194,122,.6)}
+.tcard{width:100%;border-radius:26px;overflow:hidden;background:#0a1330;border:1px solid rgba(232,194,122,.18);box-shadow:0 24px 60px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tcard:active{transform:scale(.985)}
+@media(hover:hover){.tcard:hover{transform:translateY(-4px);box-shadow:0 34px 80px rgba(0,0,0,.55)}.tcard:hover .stack img{transform:translate(-50%,-50%) rotate(calc(var(--r)*1.6))}}
+.tband{position:relative;height:300px;background:var(--mbg);overflow:hidden}
+.tband canvas.season,.mvhead canvas.season{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.stack{position:absolute;inset:0}
+.stack img{position:absolute;left:50%;top:52%;width:52%;max-height:86%;object-fit:cover;border:6px solid #f7f1e3;border-bottom-width:22px;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translate(-50%,-50%) rotate(var(--r));transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s;opacity:0}
+.stack img.ld{opacity:1}
+.stack.phones img{border:5px solid #1b1f2e;border-radius:22px;width:38%}
+.tinfo{padding:18px 20px 20px;text-align:left}
+.tinfo h3{font:300 clamp(40px,10vw,60px)/1 "Cormorant Garamond",serif;margin:6px 0 4px;color:var(--ink)}
+.tinfo .mute{margin:0}
+.tmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 0;font-size:13px;color:var(--mute)}
+.topen{color:var(--gold2);font-weight:500;white-space:nowrap}
+@media(min-width:820px){.tl2::before{left:50%}.tc{width:50%;padding-left:0;padding-right:44px}.tc:nth-child(even){margin-left:50%;padding-right:0;padding-left:44px}.tdot{left:auto;right:-6px}.tc:nth-child(even) .tdot{left:-5px;right:auto}.tc{margin-bottom:-40px}.tc:last-child{margin-bottom:0}}
+body.lock{overflow:hidden}
+.mv{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1);visibility:hidden;-webkit-overflow-scrolling:touch}
+.mv.on{transform:none;visibility:visible}
+.mvhead{position:relative;background:var(--mbg);padding:max(12px,env(safe-area-inset-top)) 16px 40px;overflow:hidden}
+.mvhead>*:not(canvas){position:relative;z-index:4}
+.mvbar{display:flex;justify-content:space-between;align-items:center}
+.mvbar button{min-height:40px;padding:6px 16px;font-size:14px;background:rgba(7,14,36,.5)}
+.mvtitle{text-align:center;padding:42px 0 6px}
+.mvname{font:300 clamp(64px,18vw,128px)/.95 "Cormorant Garamond",serif;margin:10px 0 8px}
+.mtl{position:relative;width:min(760px,100%);margin:0 auto;padding:30px 16px 10px}
+.mtl::before{content:"";position:absolute;left:22px;top:30px;bottom:30px;width:1px;background:var(--line)}
+.mo2{position:relative;padding-left:26px;margin-bottom:56px}
+.mdot{position:absolute;left:1px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(232,194,122,.15)}
+.mt2{font:400 clamp(28px,6.5vw,38px)/1.1 "Cormorant Garamond",serif;margin:6px 0 16px}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-16px;padding-right:16px;scrollbar-width:none;overscroll-behavior-x:contain}
+.car::-webkit-scrollbar{display:none}
+.sl2{position:relative;flex:none;width:min(84%,520px);height:min(64vh,560px);scroll-snap-align:start;border-radius:20px;overflow:hidden;background:#0a1330;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.car>.sl2:only-child{width:100%}
+.sl2 .bgb{position:absolute;inset:-12%;background-size:cover;background-position:center;filter:blur(22px) brightness(.55);transform:scale(1.1)}
+.sl2 img{position:relative;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.04);transition:opacity .7s,transform 1s}
+.sl2 img.ld{opacity:1;transform:none}
+.sl2.ph{width:min(64%,300px);border:6px solid #1b1f2e;border-radius:34px}
+.cnt2{font-size:12px;color:var(--mute);margin:10px 0 0;letter-spacing:.08em}
+.ask{margin-top:18px;background:linear-gradient(160deg,rgba(232,194,122,.1),rgba(91,140,255,.06));border:1px solid rgba(232,194,122,.25);border-radius:20px;padding:18px}
+.askq{font:italic 400 22px/1.3 "Cormorant Garamond",serif;color:var(--gold2);margin:0 0 6px}
+.ask textarea{margin-top:8px;min-height:96px;background:rgba(7,14,36,.5)}
+.mvend{text-align:center;font-style:italic;font-size:clamp(30px,7vw,46px);color:var(--mute);margin:10px 16px 40px}
+.mvnext{width:min(760px,100%);margin:0 auto;padding:10px 16px max(40px,env(safe-area-inset-bottom));display:grid;gap:12px}
+.nxcard{display:flex!important;align-items:center;gap:16px;padding:12px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.nxcard img{width:72px;height:72px;border-radius:14px;object-fit:cover}
+.nxcard b{display:block;font:300 34px/1 "Cormorant Garamond",serif;color:var(--ink);margin-top:4px}
+.nxcard .arr{margin-left:auto;font-size:26px;color:var(--gold);padding-right:8px}
+.ghostb{justify-self:center}
+.mo2.reveal-up{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.mo2.reveal-up.vis,.mvend.vis{opacity:1;transform:none}
+.vinyl,.nowp{z-index:86}
+.shayari{margin:28px -14px 8px;padding:24px 0;text-align:center;font-style:italic;font-size:clamp(15px,4vw,22px);line-height:1.75;color:#5a3d12;border-top:1px solid rgba(160,120,50,.35);border-bottom:1px solid rgba(160,120,50,.35);white-space:pre-wrap}
+.vbox{aspect-ratio:16/9;padding:0;overflow:hidden}.vbox video{display:block;object-fit:contain}
+.envwrap{display:grid;place-items:center;padding:10px 0 20px;transition:opacity .6s,transform .6s}
+.envwrap.gone{opacity:0;transform:scale(.92)}
+.env2{position:relative!important;width:min(340px,84vw);aspect-ratio:1.45;perspective:900px;margin-top:40px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.env2 span{position:absolute;display:block}
+.eback{inset:0;background:#d9c7a0;border-radius:10px}
+.epaper{left:7%;right:7%;top:8%;height:84%;background:linear-gradient(#fbf6ea,#f2e8d2);border-radius:6px;z-index:2;display:grid!important;place-items:start center;padding-top:16%;color:#7a5a24;font-size:22px;transition:transform 1.1s cubic-bezier(.3,.8,.3,1) .55s}
+.efront{inset:0;z-index:3;border-radius:10px;background:linear-gradient(160deg,#f1e4c6,#e3d1a9);clip-path:polygon(0 32%,50% 66%,100% 32%,100% 100%,0 100%)}
+.eflap{left:0;right:0;top:0;height:68%;z-index:4;background:linear-gradient(180deg,#e6d4ad,#d8c296);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s cubic-bezier(.5,0,.3,1),z-index 0s .35s;border-radius:10px 10px 0 0}
+.eseal{left:50%;top:68%;width:56px;height:56px;margin:-28px 0 0 -28px;z-index:5;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0566f,#9e1f3a 70%);color:#ffd9e0;display:grid!important;place-items:center;font:600 24px "Cormorant Garamond",serif;box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 0 0 4px rgba(255,255,255,.08);transition:transform .5s,opacity .5s}
+.env2.open{animation:none}
+.env2.open .eseal{transform:scale(1.6) rotate(20deg);opacity:0}
+.env2.open .eflap{transform:rotateX(180deg);z-index:1}
+.env2.open .epaper{transform:translateY(-62%)}
+.letter.unfold{animation:unfold 1.1s cubic-bezier(.2,.8,.2,1) both;transform-origin:top}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) rotateX(-70deg) translateY(-20px)}to{opacity:1;transform:none}}
+/* tracker */
+.trl{display:grid;gap:2px;margin-top:20px;text-align:left}
+.trl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 4px;border-bottom:1px solid rgba(232,194,122,.1);font-size:14px}
+.trl .y{color:var(--gold2);white-space:nowrap;font-size:12px}.trl .n{color:#56628a;font-size:12px}
+.trl .note{grid-column:1/-1;font:italic 400 17px "Cormorant Garamond",serif;color:var(--gold2);padding-top:0}
+footer{text-align:center;padding:60px 20px 80px;color:var(--mute);font-size:13px}
+@media(max-width:720px){.tl::before{left:14px}.ti{grid-template-columns:minmax(0,1fr);gap:18px;padding-left:36px;margin-bottom:56px}.ti::after{left:14px;top:20px}.ti:nth-child(even) .ph{order:0}.mo{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="fallback"></div>
+<canvas id="fx"></canvas>
+<button id="sound">Sound on</button>
+
+<!-- ENTRY -->
+<section class="ch on" id="gate"><div class="mid"><div class="col glass rise">
+  <p class="label">A private invitation</p>
+  <h1 style="margin:18px 0 6px">For <em class="gold">her</em></h1>
+  <div class="rule"></div>
+  <p class="mute">Only one person knows the word that opens this.</p>
+  <form id="gateForm" autocomplete="off" style="margin-top:28px">
+    <input id="gateIn" aria-label="Secret word" placeholder="Enter the word" autocapitalize="none" spellcheck="false">
+    <p class="msg" id="gateMsg"></p>
+    <button type="submit" class="solid">Open</button>
+  </form>
+</div></div></section>
+
+<!-- OPENING -->
+<section class="ch" id="open"><div class="mid"><div class="col glass" style="align-self:end;margin-bottom:4vh">
+  <p class="label rise">Tonight, a kingdom of one</p>
+  <h1 class="rise" style="animation-delay:.2s;margin:14px 0">Rukaiyya</h1>
+  <p class="mute rise" style="animation-delay:.4s">Eight little games stand between you and your birthday.<br>Win each one, and a letter of your name is yours.</p>
+  <div class="rise" style="animation-delay:.6s;margin-top:26px"><button class="solid" id="begin">Begin</button></div>
+</div></div></section>
+
+<!-- EIGHT LETTERS -->
+<section class="ch" id="letters"><div class="mid"><div class="col">
+  <div class="slots" id="slots"></div>
+  <div class="qcard" id="qcard"></div>
+</div></div></section>
+
+<!-- CINEMATIC REVEAL -->
+<section class="ch" id="reveal">
+  <div class="rv" id="rv1"><div><div class="rname" id="rname"></div><div class="r20" id="r20">20</div></div></div>
+  <div class="rv" id="rv2" style="pointer-events:none"><div>
+    <div class="hb" id="hb"></div>
+    <p class="fade mute" id="hbsub" style="margin-top:18px;font-size:17px">Twenty years of you. The best thing that ever happened to me.</p>
+    <div class="fade" id="cakewrap" style="pointer-events:auto;margin-top:10px">
+      <svg class="cake" id="cake" viewBox="0 0 320 280" style="touch-action:none" role="img" aria-label="Cake with 20 candles"></svg>
+      <p class="small mute" id="cakeHint">Close your eyes, make a wish, then tap the cake.</p>
+      <button class="solid" id="toDay" style="display:none;margin-top:10px">Your birthday awaits</button>
+    </div>
+  </div></div>
+</section>
+
+<!-- THE DAY -->
+<section class="ch" id="day">
+  <nav class="nav" aria-label="Sections"><a href="#s-tl">Our 2026</a><a href="#s-let">Letter</a><a href="#s-count">Every second</a><a href="#s-env">Open when</a><a href="#s-wish">Make a wish</a><a href="#s-pr">Promises</a><a href="#s-cal">2027</a><a href="#s-vid">Video</a></nav>
+  <header class="sec" style="text-align:center;padding-top:clamp(80px,14vw,160px)">
+    <p class="label">30 November 2026</p>
+    <h1 style="margin:16px 0">Happy twentieth,<br><em class="gold">my queen</em></h1>
+    <div class="rule"></div>
+    <p class="mute col">Twenty years of you, and two years since our first kiss, on this very day.<br>Everything below is for you. Take your time.</p>
+  </header>
+  <section class="sec" id="s-tl" style="padding-left:0;padding-right:0;padding-bottom:0">
+    <div class="head reveal-up" style="padding:0 20px"><p class="label">Chapter one</p><h2 style="margin-top:12px">Our 2026, <em>in your words</em></h2><p class="mute col">Our year, month by month. Open each one, relive it, and answer the little questions I left for you. I'll read every word.</p></div>
+    <div id="gal" class="tl2"></div>
+  </section>
+  <section class="sec" id="s-let">
+    <div class="head reveal-up"><p class="label">Chapter two</p><h2 style="margin-top:12px">A letter, <em>for you only</em></h2></div>
+    <div class="envwrap reveal-up" id="envwrap">
+      <button class="raw env2" id="env2" aria-label="Open your letter">
+        <span class="eback"></span><span class="epaper"><span class="serif">For my Rukaiyya</span></span><span class="efront"></span><span class="eflap"></span><span class="eseal">R</span>
+      </button>
+      <p class="mute small" id="envhint" style="text-align:center;margin-top:18px">Tap the seal to open</p>
+    </div>
+    <div class="letter" id="letterBox" hidden></div>
+  </section>
+  <section class="sec" id="s-count">
+    <div class="head reveal-up"><p class="label">Every second</p><h2 style="margin-top:12px">I've been counting, <em>always</em></h2></div>
+    <div class="counters reveal-up" id="counters"></div>
+  </section>
+  <section class="sec" id="s-env">
+    <div class="head reveal-up"><p class="label">For later</p><h2 style="margin-top:12px">Open when<em>…</em></h2><p class="mute col">Little letters for the days I'm not there. Open one only when you need it.</p></div>
+    <div class="envs reveal-up" id="envs"></div>
+  </section>
+  <section class="sec" id="s-wish" style="padding-left:0;padding-right:0">
+    <div class="head reveal-up" style="padding:0 20px"><p class="label">Under the same sky</p><h2 style="margin-top:12px">Catch a falling star, <em>make a wish</em></h2><p class="mute col">Tap a shooting star as it falls. Whatever you wish, I'll try to make it true.</p></div>
+    <div class="sky reveal-up" id="sky"><canvas id="skyc"></canvas><form id="wishF" class="wishf" autocomplete="off"><p class="serif" style="font-size:26px;color:var(--gold2);margin:0 0 6px">You caught one.</p><input id="wishIn" maxlength="300" placeholder="Make your wish…"><div style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button type="submit" class="solid">Send it to the stars</button><button type="button" id="wishX">Not now</button></div></form><p class="skyhint" id="skyhint">Wait for a shooting star…</p></div>
+  </section>
+  <section class="sec" id="s-pr">
+    <div class="head reveal-up"><p class="label">Chapter three</p><h2 style="margin-top:12px">Twenty promises <em>for twenty years</em></h2><p class="mute col">Each one can be used once. Tap to redeem, and I'm not allowed to say no.</p><p class="small gold" id="prCount"></p></div>
+    <div class="prom" id="prom"></div>
+  </section>
+  <section class="sec" id="s-cal">
+    <div class="head reveal-up"><p class="label">Chapter four</p><h2 style="margin-top:12px">Our <em>2027</em></h2></div>
+    <div id="calLock" class="lock reveal-up">
+      <p class="mute">Three questions open next year. Answer from the heart.</p>
+      <div class="prog"><i id="qProg"></i></div>
+      <p class="serif" id="qText" style="font-size:28px;line-height:1.25"></p>
+      <form id="qForm" autocomplete="off" style="margin-top:16px"><input id="qIn" aria-label="Your answer" placeholder="Your answer" spellcheck="false"><p class="msg" id="qMsg"></p><button type="submit" class="solid">Unlock</button></form>
+    </div>
+    <div id="calOpen" style="display:none">
+      <p class="mute" style="text-align:center;margin-bottom:18px">Save our days to your phone. They repeat every year and appear in your calendar widget.</p>
+      <div class="keys" id="keys"></div>
+      <div class="months" id="months"></div>
+    </div>
+  </section>
+  <section class="sec" id="s-vid">
+    <div class="head reveal-up"><p class="label">Chapter five · the last one</p><h2 style="margin-top:12px">One last thing, <em>face to face</em></h2></div>
+    <div class="vbox reveal-up" id="vbox"></div>
+  </section>
+  <footer><p class="serif" style="font-size:28px;color:var(--gold2)">Ruqsain</p><p>Rukaiyya &amp; Husain · always</p></footer>
+</section>
+
+<!-- TRACKER -->
+<section class="ch" id="track"><div class="col" style="padding-top:6vh">
+  <p class="label">Private</p><h2 style="margin:10px 0">Her journey</h2>
+  <p class="small mute" id="trSrc"></p>
+  <div class="trl" id="trl"></div>
+  <p style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><button id="trBack">Close</button><button id="resetAll">Start from zero</button></p><p class="small mute" id="resetMsg"></p>
+</div></section>
+
+<div class="envread" id="envread"><div style="width:min(620px,100%)"><div class="letter" id="envtext"></div><p style="text-align:center;margin-top:16px"><button id="envclose">Fold it back</button></p></div></div>
+<div class="mv" id="mv" role="dialog" aria-label="Month story"><div id="mvin"></div></div>
+<div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><div class="lbtop"><span id="lbc" class="small"></span><button id="lbx">Close</button></div><div class="lbtrack" id="lbt"></div><button class="lbp raw" id="lbp" aria-label="Previous photo">‹</button><button class="lbnx raw" id="lbnx" aria-label="Next photo">›</button><div class="lbnote"><textarea id="lbn" rows="2" placeholder="A little note on this photo…" aria-label="Your note on this photo"></textarea><p class="saved" id="lbs"></p></div></div>
+<audio id="song" src="audio/song.mp3" loop preload="none"></audio>
+<button class="raw vinyl" id="vinyl" aria-label="Play or pause our song"><span class="disc"><span class="lab">R♥H</span></span></button>
+<div class="nowp" id="nowp">Now playing · <em>Aankhon Mein Teri</em></div>
+<div id="viewer"><div><img id="vImg" alt="Wallpaper"><p class="small">Press and hold the picture to save it.</p><button id="vClose">Close</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ================= CONTENT ================= */
+const GATE="ruqsain", TRACK_CODE="hhd";
+const LETTER="Happy birthday, mari Chamanpras.\n\nMari sabse khoobsurat dilruba. Tu j mari dilruba che, ne tu j mari dilnashi che. Badhu tu j che.\n\nAaje mari gendu thai gayi 20 waras ni! Buddhi have 20 waras ni to thai gayi, but have gendu mahagendu bani gayi.\n\nAne have aa moke par ghanu kai arz karvanu che, ne aakhi zindagi saathe rehvanu che.\n\nNe 20 waras ni thai j che, to 20 saathe aapno naato to ghano saro che. Haa, yaad hoy to: 20 e aapno relation sharu thayo, 20 e hu country bahar aavyo, ane have tu j 20 ni thai gayi, mari gendi laal.\n\nAne biju to sun, ek shayari che aa moke par\u2026";
+const SHAYARI="Bees May ko nazar mili, shuru hua afsaana,\nBees August ko door chala, phir bhi raha deewana.\nAaj tu bees baras ki hui, phir wahi nishaani,\nLagta hai is \"bees\" mein hi likhi hai apni kahaani.\n\nBees baras ki tu hui, aur bees hi mera imaan,\nHar saal pe tera naam likhun, tu hi meri pehchaan.\nMeelon ka ye faasla bhi, bas kuch din ka mehmaan,\nAgle saare bees baras bhi, tere naam, meri jaan.";
+const LETTER2="This year has been the biggest journey of my life, and you were in every single part of it. It started the day you walked into my shop, Ideal Computers, and somehow you walked straight into my life too. Then came 4 April, our nisbat, and I knew this was forever. Then the functions in August, both our families together, and then 20 August, when I had to get on that plane.\n\nLeaving you at that airport was the hardest thing I have ever done. A new country, starting from zero, long shifts, days that felt far too long. None of it was easy. But every single day, there was your face on my screen. Your sleepy calls, your silly filters, your sad faces, your laugh. You made a place thousands of kilometres away feel like home.\n\nEverything I am doing here, I am doing for us. For the day I come back, and for the day I never have to leave again.\n\nThank you for waiting, for trusting me, and for loving me across all this distance. Twenty looks beautiful on you, and I promise to be right next to you for every birthday after this one.\n\nI still can't believe how lucky I am. Out of everyone in this world, you chose me, a Bhondu with glasses, too many jokes about your habits, and a phone that is always on video call. You are my peace on bad days, my best friend on good days, and the first person I want to tell everything to.\n\nOne day soon, this distance will just be a story we tell. We will laugh about the time differences, the frozen calls and the late night goodbyes. Until then, I will keep counting the days, keep working hard, and keep loving you a little more every single day.\n\nSo today, smile a lot, cut as many cakes as you want, and don't forget your lip balm. Today is all about you, my queen.\n\nI love you so so so so so so much, mari Bhondu, mari kaleji, mari, and bas mari Rukaiyya.\n\n❤️🥹💙👑🎂✨🫶";
+const VIDEO="video/husain.mp4";
+const NAME="RUKAIYYA".split("");
+const GAMES=[
+ {name:"Riddles",how:"Three little riddles, all about you."},
+ {name:"Unscramble",how:"Three words that belong to us. Put the letters back."},
+ {name:"Keep catching hearts",how:"Slide the basket. Catch 15 hearts, dodge the broken ones."},
+ {name:"All about us",how:"Find all six pairs of our photos."},
+ {name:"Inside jokes",how:"Only you would know these."},
+ {name:"Your story, in order",how:"Tap our moments from first to last."},
+ {name:"Yes or no, quickly",how:"Eight lines, five seconds each. Get six right."},
+ {name:"Assemble our nisbat",how:"Tap two tiles to swap them. Rebuild the picture."}
+];
+const FINAL=[
+ {q:"On our first date, what did I wear?",ok:a=>/KURTA/.test(a)&&/IZAAR|IZAR/.test(a)},
+ {q:"The name I love calling you most?",ok:a=>a==="RUKKI"},
+ {q:"My current password: our two nisbats, plus the best year of us.",ok:a=>a==="4526"}
+];
+const TIMELINE=[["m09","September 2025"],["m10","October 2025"],["m11","30 November 2025"],["m12","December 2025"],["m01","January 2026"],["m02","February 2026"],["m03","March 2026"],["m04","4 April 2026 · Nisbat"],["m05","May 2026"],["m06","June 2026"],["m07","July 2026"],["m08","August 2026"]];
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const SEASON=[
+ {t:"snow",n:"Deep winter",bg:"linear-gradient(160deg,#10203f,#1d3560)"},
+ {t:"snowlight",n:"The last of the cold",bg:"linear-gradient(160deg,#122347,#2a3f68)"},
+ {t:"blossom",n:"Spring, blossoming",bg:"linear-gradient(160deg,#24203f,#4a3155)"},
+ {t:"flowers",n:"Our nisbat month, in bloom",bg:"linear-gradient(160deg,#1d2a3f,#3d3550)"},
+ {t:"sun",n:"Summer sun · your Bhondu's birthday",bg:"linear-gradient(160deg,#2a2236,#5a3a2a)"},
+ {t:"rain",n:"First monsoon",bg:"linear-gradient(160deg,#0e1c2c,#1d3340)"},
+ {t:"rainheavy",n:"Deep monsoon",bg:"linear-gradient(160deg,#0b1724,#16293a)"},
+ {t:"rainlight",n:"Rain fading, rainbow after",bg:"linear-gradient(160deg,#10223a,#1d3a4a)"},
+ {t:"leaveslight",n:"Early autumn",bg:"linear-gradient(160deg,#1f2234,#3e3326)"},
+ {t:"leaves",n:"Autumn, falling",bg:"linear-gradient(160deg,#21192a,#4d2e1c)"},
+ {t:"bday",n:"Her birthday month",bg:"radial-gradient(circle at 30% 20%,#3a2c62,#120c2a 70%)"},
+ {t:"xmas",n:"Winter lights",bg:"linear-gradient(160deg,#0c1630,#1b2448)"},
+ {t:"night",n:"",bg:"radial-gradient(ellipse at 50% 0%,#1a2b62,#060b1f 70%)"}
+];
+const KEYDATES=[{m:3,d:4,t:"Our Nisbat"},{m:4,d:20,t:"The day we met"},{m:4,d:28,t:"Bhondu's birthday"},{m:7,d:4,t:"Function at your house"},{m:7,d:5,t:"Function at my home"},{m:7,d:20,t:"The day I left India"},{m:10,d:30,t:"Your birthday · our first kiss"}];
+const PROMISES=["One vada pav date, entirely on me","Win any argument instantly, even when you're wrong","A whole day of weight jokes, and I won't complain","A video call the moment you ask","One hour of listening, only nodding","A handwritten letter, posted from Ireland","You pick the film, I watch without a word","A surprise delivered to your door","“You're right”, three times in a row","One long walk together when I'm home","Breakfast made by me (edible, I promise)","A long drive, wherever you want to go","No teasing your habits for 24 hours","A shopping trip, I carry every bag","One song sung by me, however bad","You choose my outfit for a day","A whole day planned only around you","One “sorry” from me, even when it's your fault","A midnight call with no time limit","Anything you want. The queen decides."];
+
+/* ================= STATE ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=()=>new Date().toISOString();
+const blank=()=>({v:2,reset:null,cut:null,video:null,letterOpen:null,wishes:[],envs:{},opened:null,letters:Array(8).fill(null),reveal:null,cake:null,notes:{},promises:{},calendar:null,last:null});
+let S=blank();
+try{const l=JSON.parse(localStorage.getItem("ruqsain2")||"null");if(l&&l.v===2)S=Object.assign(blank(),l)}catch(e){}
+let db=null,ref=null,canWrite=true,writing=false,dirty=false;
+function merge(r){if(!r||r.v!==2)return;const lr=S.reset||"",rr=r.reset||"";if(rr>lr){S=Object.assign(blank(),JSON.parse(JSON.stringify(r)));return}if(lr>rr){dirty=true;setTimeout(flush,0);return}const m=blank();m.reset=S.reset;m.letters=m.letters.map((_,i)=>S.letters[i]||r.letters?.[i]||null);m.notes=Object.assign({},r.notes||{},S.notes);m.promises=Object.assign({},r.promises||{},S.promises);m.envs=Object.assign({},r.envs||{},S.envs||{});m.wishes=[...(r.wishes||[]),...(S.wishes||[])].filter((w,i,a)=>a.findIndex(z=>z.t===w.t)===i).sort((a,b)=>a.t<b.t?-1:1);for(const k of["opened","reveal","cake","cut","letterOpen","video","calendar"])m[k]=S[k]||r[k]||null;m.last=[S.last,r.last].filter(Boolean).sort().pop()||null;S=m}
+async function flush(){if(!ref||!canWrite||writing)return;writing=true;dirty=false;try{await ref.set(JSON.parse(JSON.stringify(S)))}catch(e){if(e&&e.code==="invalid_argument")canWrite=false}writing=false;if(dirty)flush()}
+function save(){S.last=now();try{localStorage.setItem("ruqsain2",JSON.stringify(S))}catch(e){}dirty=true;flush()}
+const mark=k=>{if(!S[k]){S[k]=now();save()}};
+(async()=>{try{if(!window.claude||!claude.use)return;db=await claude.use("db");if(!db)return;ref=db.doc("journey/rukaiyya");const s=await ref.get();if(s.exists){merge(s.data());try{localStorage.setItem("ruqsain2",JSON.stringify(S))}catch(e){}}
+  ref.onSnapshot(x=>{if(x.exists&&!x.metadata.hasPendingWrites){merge(x.data());if($("#track").classList.contains("on"))renderTrack()}},()=>{})}catch(e){}})();
+let dl=null;(async()=>{try{if(window.claude&&claude.use)dl=await claude.use("downloads")}catch(e){}})();
+
+/* ================= SOUND (Happy Birthday, public domain) ================= */
+let AC=null,soundOn=true;
+const unlockAudio=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}};
+function tone(f,t,d,v=.16){if(!AC||!soundOn)return;const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type="sine";o2.type="triangle";o.frequency.value=f;o2.frequency.value=f*2;const g2=AC.createGain();g2.gain.value=.25;o2.connect(g2).connect(g);o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.start(t);o2.start(t);o.stop(t+d*1.7);o2.stop(t+d*1.7)}
+function chime(){if(!AC)return;const t=AC.currentTime;[784,1047,1319].forEach((f,i)=>tone(f,t+i*.08,.5,.08))}
+function birthdaySong(){if(!AC||!soundOn)return;const N={G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G5:784};const s=[["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",2],["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",3]];let t=AC.currentTime+.2;const b=.42;for(const[n,d]of s){tone(N[n],t,d*b);tone(N[n]/2,t,d*b,.06);t+=d*b}}
+$("#sound").onclick=()=>{soundOn=!soundOn;$("#sound").textContent=soundOn?"Sound on":"Sound off"};
+
+/* ================= NAV ================= */
+function go(id){document.querySelectorAll(".ch").forEach(c=>c.classList.toggle("on",c.id===id));
+  const cv=$("#stage");cv.style.opacity=(id==="day"||id==="track")?"0":"1";$("#vinyl").style.display=id==="day"?"grid":"none";if(id!=="day")song.pause();if(id!=="reveal")fwUntil=0;$("#sound").style.visibility=id==="reveal"?"visible":"hidden";Stage.pause(id==="day"||id==="track");
+  if(id==="letters")renderLetters();if(id==="day")renderDay();if(id==="track")renderTrack()}
+
+$("#gateForm").addEventListener("submit",e=>{e.preventDefault();unlockAudio();primeHB();const v=$("#gateIn").value.trim().toLowerCase();
+  if(v===GATE){mark("opened");chime();$("#sound").style.display="inline-flex";go(S.reveal?"day":(S.letters.every(Boolean)?"reveal":"open"));if(S.reveal===null&&S.letters.every(Boolean))playReveal()}
+  else if(v===TRACK_CODE)go("track");
+  else{const c=$("#gate .col");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");$("#gateMsg").textContent="Not quite. Think of both our names, together."}});
+$("#begin").onclick=()=>{unlockAudio();primeHB();go("letters");Stage.bow()};
+
+/* ================= EIGHT LETTERS: GAMES ================= */
+const cur=()=>S.letters.findIndex(x=>!x);
+let gClean=null;
+function renderLetters(){const k=cur();
+  $("#slots").innerHTML=NAME.map((L,i)=>`<span class="slot${S.letters[i]?" won":""}${i===k?" cur":""}">${L}</span>`).join("");
+  if(k<0)return;if(gClean){gClean();gClean=null}
+  $("#qcard").innerHTML=`<p class="label">Letter ${k+1} of 8 · ${NAME[k]}</p><h3 class="gname">${esc(GAMES[k].name)}</h3><p class="mute small" style="margin:4px 0 18px">${esc(GAMES[k].how)}</p><div id="gbody"></div>`;
+  $("#qcard").classList.remove("rise");void $("#qcard").offsetWidth;$("#qcard").classList.add("rise");
+  GAMEFN[k]($("#gbody"),()=>winLetter(k))}
+function winLetter(k){if(gClean){gClean();gClean=null}if(S.letters[k])return;S.letters[k]=now();save();chime();Stage.bow();Stage.setLetters(k+1);
+  const r=$("#slots").children[k].getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,90);
+  $("#gbody").innerHTML=`<p class="serif" style="font-size:30px;color:var(--gold2);margin:10px 0">${NAME[k]} is yours.</p>`;
+  setTimeout(()=>{if(cur()<0){$("#slots").innerHTML=NAME.map(L=>`<span class="slot won">${L}</span>`).join("");$("#qcard").innerHTML='<p class="q" style="margin:0">Every letter is yours.</p>';setTimeout(()=>{go("reveal");playReveal()},1600)}else renderLetters()},1400)}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function mcq(box,items,done){let k=0;const step=()=>{if(k>=items.length)return done();const it=items[k];
+  box.innerHTML=`<div class="prog"><i style="width:${k/items.length*100}%"></i></div><p class="q">${esc(it.q)}</p><div class="opts">${it.o.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div><p class="msg" id="gm"></p>`;
+  box.querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;if(+b.dataset.j===it.a){box.querySelectorAll(".opts button").forEach(x=>x.disabled=true);b.classList.add("ok");setTimeout(()=>{k++;step()},700)}else{b.classList.add("no");b.disabled=true;$("#gm").textContent=["Not that one.","Try again, my queen.","Close… but no."][Math.floor(Math.random()*3)]}}};step()}
+const GAMEFN=[
+/* R — riddles */
+(box,done)=>mcq(box,[
+  {q:"Small enough for your pocket, you never leave without me. I keep your lips soft. What am I?",o:["Kajal","Lip balm","Perfume","Hand cream"],a:1},
+  {q:"Spicy potato, tucked inside a pav. Your favourite bite in the world. What am I?",o:["Samosa","Dabeli","Vada pav","Pav bhaji"],a:2},
+  {q:"Folded paper, ink and my whole heart. The gift you loved the most. What am I?",o:["A bracelet","Handwritten letters","Flowers","A watch"],a:1}
+],done),
+/* U — unscramble */
+(box,done)=>{const W=["BHONDU","BURHANPUR","CHAMANPRAS"],H=["What you call me","Our favourite trip","What I call you"];let k=0;
+  const mix=w=>{let s;do{s=shuffle(w.split("")).join("")}while(s===w);return s};
+  const step=()=>{if(k>=W.length)return done();box.innerHTML=`<div class="prog"><i style="width:${k/W.length*100}%"></i></div><p class="scr">${mix(W[k])}</p><form id="uf" autocomplete="off"><input id="ui" placeholder="Unscramble it" spellcheck="false" autocapitalize="characters"><p class="msg" id="um"></p><div class="row2"><button type="submit" class="solid">Check</button><button type="button" id="uh">Hint</button></div></form>`;
+    $("#uh").onclick=()=>{$("#um").textContent=H[k]+" · starts with "+W[k][0]};
+    $("#uf").onsubmit=e=>{e.preventDefault();if($("#ui").value.toUpperCase().replace(/[^A-Z]/g,"")===W[k]){chime();k++;step()}else $("#um").textContent="Not quite. Try again."}};step()},
+/* K — keep catching hearts */
+(box,done)=>{box.innerHTML='<canvas id="catch"></canvas><p class="timer" id="cs">0 / 15</p>';
+  const c=$("#catch"),x=c.getContext("2d");let W,H,bx=null,items=[],score=0,run=true,last=performance.now(),spawn=0;
+  const fit=()=>{const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);if(bx==null)bx=W/2};fit();
+  const heart=(cx,cy,s,col)=>{x.fillStyle=col;x.beginPath();x.moveTo(cx,cy+s*.35);x.bezierCurveTo(cx-s,cy-s*.35,cx-s*.45,cy-s,cx,cy-s*.45);x.bezierCurveTo(cx+s*.45,cy-s,cx+s,cy-s*.35,cx,cy+s*.35);x.fill()};
+  const mv=e=>{const r=c.getBoundingClientRect();bx=Math.max(34,Math.min(W-34,e.clientX-r.left))};c.addEventListener("pointermove",mv);c.addEventListener("pointerdown",mv);
+  const kd=e=>{if(e.key==="ArrowLeft")bx=Math.max(34,bx-30);if(e.key==="ArrowRight")bx=Math.min(W-34,bx+30)};addEventListener("keydown",kd);
+  const loop=T=>{if(!run)return;const dt=Math.min(.05,(T-last)/1000);last=T;spawn-=dt;if(spawn<=0){items.push({x:20+Math.random()*(W-40),y:-20,v:110+Math.random()*90+score*6,bad:Math.random()<.22});spawn=.55-Math.min(.25,score*.012)}
+    x.clearRect(0,0,W,H);for(const it of items){it.y+=it.v*dt;heart(it.x,it.y,13,it.bad?"#4b5578":"#ff8fb3");if(it.bad){x.strokeStyle="#0a1430";x.lineWidth=2;x.beginPath();x.moveTo(it.x-2,it.y-9);x.lineTo(it.x+3,it.y-2);x.lineTo(it.x-2,it.y+4);x.stroke()}
+      if(!it.hit&&it.y>H-42&&it.y<H-12&&Math.abs(it.x-bx)<38){it.hit=1;score=Math.max(0,score+(it.bad?-2:1));$("#cs").textContent=score+" / 15"}}
+    items=items.filter(i=>!i.hit&&i.y<H+30);
+    x.strokeStyle="#e8c27a";x.lineWidth=1.5;x.beginPath();x.moveTo(bx-34,H-30);x.lineTo(bx-26,H-10);x.lineTo(bx+26,H-10);x.lineTo(bx+34,H-30);x.stroke();x.fillStyle="#e8c27a";x.font="italic 13px 'Cormorant Garamond'";x.textAlign="center";x.fillText("Bhondu",bx,H-16);
+    if(score>=15){run=false;removeEventListener("keydown",kd);setTimeout(done,300);return}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+  gClean=()=>{run=false;removeEventListener("keydown",kd)}},
+/* A — all about us (memory) */
+(box,done)=>{const P=["m01","m02","m05","m06","m08","m10"];const deck=shuffle([...P,...P]);let open=[],got=0,moves=0,lock=false;
+  box.innerHTML='<div class="mem" id="mem"></div><p class="small mute" id="mv" style="margin-top:12px">Moves: 0</p>';
+  $("#mem").innerHTML=deck.map((p,i)=>`<button class="mc" data-i="${i}" aria-label="Card ${i+1}"><img src="img/${p}.jpg" alt=""></button>`).join("");
+  $("#mem").onclick=e=>{const b=e.target.closest(".mc");if(!b||lock||b.classList.contains("up"))return;b.classList.add("up");open.push(b);if(open.length===2){moves++;$("#mv").textContent="Moves: "+moves;const[a,c]=open;
+    if(deck[a.dataset.i]===deck[c.dataset.i]){a.classList.add("got");c.classList.add("got");open=[];got++;if(got===6)setTimeout(done,600)}else{lock=true;setTimeout(()=>{a.classList.remove("up");c.classList.remove("up");open=[];lock=false},800)}}}},
+/* I — inside jokes */
+(box,done)=>mcq(box,[
+  {q:"Finish your famous line: “Tame to…”",o:["…kai samajta nathi","…ivuj karoj","…bahu bolo cho","…pagal cho"],a:1},
+  {q:"What do you love teasing me about the most?",o:["My glasses","My singing","My weight","My driving"],a:2},
+  {q:"And what do I always tease you about?",o:["Your height","Your habits","Your cooking","Your phone"],a:1}
+],done),
+/* Y — your story in order */
+(box,done)=>{const E=[{t:"The day we first met",d:"20 May"},{t:"Our nisbat",d:"4 April"},{t:"Function at your house",d:"4 August"},{t:"Function at my home",d:"5 August"},{t:"The day I left India",d:"20 August"}];
+  const draw=()=>{let pick=[];box.innerHTML='<div class="order" id="ord">'+shuffle(E.map((e,i)=>({...e,i}))).map(e=>`<button data-i="${e.i}"><span class="n"></span><span>${esc(e.t)}</span></button>`).join("")+'</div><p class="msg" id="om"></p>';
+    $("#ord").onclick=e=>{const b=e.target.closest("button");if(!b||b.classList.contains("picked"))return;const i=+b.dataset.i;if(i!==pick.length){$("#om").textContent="Not next. Starting again…";$("#ord").classList.add("shake");setTimeout(draw,900);return}
+      pick.push(i);b.classList.add("picked");b.querySelector(".n").textContent=pick.length;b.querySelector("span:last-child").textContent=E[i].t+" · "+E[i].d;if(pick.length===E.length)setTimeout(done,900)}};draw()},
+/* Y — yes or no, quick */
+(box,done)=>{const Q=[["We officially met for the first time at Ideal Computers.",1],["You wore a blue rida on one of our most special days.",1],["My birthday is on 28th May.",1],["Your favourite colour is pink.",0],["I have ever won an argument against you.",0],["Our favourite trip together was Burhanpur.",1],["Distance has made me love you less.",0],["Our first kiss was on 30th November, two years ago.",1]];
+  let k=0,score=0,tm=null,left=0;const need=6;
+  const step=()=>{clearInterval(tm);if(k>=Q.length){if(score>=need)return done();box.innerHTML=`<p class="q">${score} of ${Q.length}. You need ${need}.</p><button class="solid" id="rt">Once more</button>`;$("#rt").onclick=()=>{k=0;score=0;step()};return}
+    left=5;box.innerHTML=`<div class="prog"><i style="width:${k/Q.length*100}%"></i></div><p class="timer" id="tt">5</p><p class="q">${esc(Q[k][0])}</p><div class="row2"><button data-v="1">Yes</button><button data-v="0">No</button></div>`;
+    const ans=v=>{clearInterval(tm);const bs=box.querySelectorAll(".row2 button");bs.forEach(b=>b.disabled=true);const ok=v===Q[k][1];if(ok)score++;if(v!=null)bs[v?0:1].classList.add(ok?"ok":"no");setTimeout(()=>{k++;step()},600)};
+    box.querySelectorAll(".row2 button").forEach(b=>b.onclick=()=>ans(+b.dataset.v));
+    tm=setInterval(()=>{left--;const t=$("#tt");if(t)t.textContent=left;if(left<=0)ans(null)},1000)};
+  box.innerHTML='<button class="solid" id="go">Start</button>';$("#go").onclick=step;gClean=()=>clearInterval(tm)},
+/* A — assemble */
+(box,done)=>{let t;do{t=shuffle([...Array(9).keys()])}while(t.every((v,i)=>v===i));let sel=-1,moves=0;
+  const draw=()=>{$("#puz").innerHTML=t.map((v,i)=>`<button class="pz${sel===i?" sel":""}" data-i="${i}" aria-label="Tile ${i+1}" style="background-position:${(v%3)*50}% ${Math.floor(v/3)*50}%"></button>`).join("")};
+  box.innerHTML='<div class="puz" id="puz"></div><p class="small mute" id="pm" style="margin-top:12px">Moves: 0</p>';draw();
+  $("#puz").onclick=e=>{const b=e.target.closest(".pz");if(!b)return;const i=+b.dataset.i;if(sel<0)sel=i;else{if(sel!==i){[t[sel],t[i]]=[t[i],t[sel]];moves++;$("#pm").textContent="Moves: "+moves}sel=-1}draw();if(t.every((v,j)=>v===j))setTimeout(done,500)}}
+];
+
+/* ================= REVEAL ================= */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let blown=false;
+async function playReveal(){unlockAudio();Stage.reveal();cut=false;blown=false;drawCake();$("#toDay").style.display="none";$("#cakeHint").textContent="Close your eyes, make a wish, then tap the cake.";
+  const rn=$("#rname");rn.innerHTML=NAME.map(L=>`<span>${L}</span>`).join("");rn.classList.remove("shine");
+  const sp=[...rn.children];sp.forEach(s=>{s.style.transition="none";s.style.transform=`translate(${(Math.random()-.5)*120}vw,${(Math.random()-.5)*120}vh) rotate(${(Math.random()-.5)*180}deg) scale(2.4)`;s.style.opacity="0"});
+  $("#r20").classList.remove("in");$("#rv1").style.opacity="1";$("#rv1").style.transition="opacity 1s";$("#rv2").style.opacity="0";["#hb","#hbsub","#cakewrap"].forEach(x=>$(x).classList.remove("in"));
+  await wait(700);
+  sp.forEach((s,i)=>setTimeout(()=>{s.style.transition="";s.style.transform="none";s.style.opacity="1";sparkle(innerWidth/2+(i-3.5)*Math.min(70,innerWidth/10),innerHeight*.45,18)},i*260));
+  await wait(8*260+1400);rn.classList.add("shine");
+  $("#r20").classList.add("in");await wait(400);for(let i=1;i<=20;i++){setTimeout(()=>{$("#r20").textContent=i},i*70)}
+  await wait(2200);burst(innerWidth/2,innerHeight*.5,160);
+  await wait(1400);$("#rv1").style.opacity="0";
+  const hb=$("#hb");hb.innerHTML="Happy Birthday".split("").map(c=>`<span>${c===" "?"&nbsp;":c}</span>`).join("")+'<br><span class="gold">&nbsp;</span>'+"my queen".split("").map(c=>`<span class="gold">${c===" "?"&nbsp;":c}</span>`).join("");
+  [...hb.children].forEach((s,i)=>s.style.transitionDelay=i*55+"ms");
+  await wait(600);$("#rv2").style.transition="opacity .8s";$("#rv2").style.opacity="1";hb.classList.add("in");playHB();fireworks(11000);
+  await wait(2200);$("#hbsub").classList.add("in");await wait(1500);$("#cakewrap").classList.add("in");
+  mark("reveal")}
+let cut=false;const hbA=new Audio("audio/hbd.mp3");hbA.preload="auto";let hbReady=false;
+function primeHB(){if(hbReady||!hbA.paused)return;hbReady=true;try{hbA.muted=true;const p=hbA.play();if(p&&p.then)p.then(()=>{hbA.pause();hbA.currentTime=0;hbA.muted=false}).catch(()=>{hbA.muted=false})}catch(e){hbA.muted=false}}
+function playHB(){try{song.pause();hbA.muted=false;hbA.currentTime=0;const p=hbA.play();if(p&&p.catch)p.catch(()=>birthdaySong())}catch(e){birthdaySong()}}
+function cakeBody(){const fl=[];for(let i=0;i<20;i++){const r=i<10?0:1,j=i%10,x=100+j*13.2+(r?6.6:0),y=r?90:80,h=r?22:24;
+  fl.push(`<rect x="${x-2}" y="${y}" width="4" height="${h}" rx="1.5" fill="${i%2?'#9db8ff':'#fffaf0'}"/><rect x="${x-2}" y="${y+4}" width="4" height="2" fill="#e8c27a"/>`+(blown?`<path d="M${x} ${y-3} q3 -8 0 -15 q-3 -6 1 -12" stroke="#d7def0" stroke-width="1.2" fill="none" opacity=".55"><animate attributeName="opacity" values=".6;0" dur="3s" fill="freeze"/></path>`:`<ellipse cx="${x}" cy="${y-6}" rx="3.2" ry="6.5" fill="url(#flame)"><animate attributeName="ry" values="6.5;5.2;6.5" dur="${(.5+Math.random()*.5).toFixed(2)}s" repeatCount="indefinite"/></ellipse>`))}
+  let sp="";const cols=["#e8c27a","#5b8cff","#ff8fb3","#ffffff"];for(let i=0;i<34;i++){const x=60+Math.random()*200,y=188+Math.random()*52;sp+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="5" height="1.8" rx=".9" fill="${cols[i%4]}" transform="rotate(${Math.floor(Math.random()*180)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+  const pearls=Array.from({length:22},(_,i)=>`<circle cx="${58+i*9.6}" cy="248" r="3.4" fill="url(#pearl)"/>`).join("")+Array.from({length:15},(_,i)=>`<circle cx="${91+i*9.9}" cy="170" r="2.8" fill="url(#pearl)"/>`).join("");
+  return `<rect x="50" y="172" width="220" height="80" rx="12" fill="url(#cream)"/>
+  <path d="M50 184 q0 -12 12 -12 h196 q12 0 12 12 v6 q-6 10 -11 0 q-5 18 -11 0 q-6 12 -12 0 q-5 22 -11 0 q-6 10 -12 0 q-6 16 -11 0 q-5 10 -11 0 q-6 20 -12 0 q-5 10 -11 0 q-6 14 -11 0 q-6 10 -12 0 q-5 18 -11 0 q-6 10 -11 0 q-6 14 -12 0 q-5 10 -11 0 q-6 20 -11 0 q-6 10 -12 0 q-5 12 -11 0 q-6 16 -11 0 q-5 10 -12 0 z" fill="#fffaf2"/>
+  ${sp}<text x="160" y="232" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="24" fill="#8a6420">Rukaiyya · 20</text>
+  <rect x="85" y="110" width="150" height="64" rx="10" fill="url(#blueC)"/>
+  <path d="M85 120 q0 -10 10 -10 h130 q10 0 10 10 v4 q-5 9 -10 0 q-5 15 -10 0 q-5 8 -10 0 q-5 18 -10 0 q-5 8 -10 0 q-5 12 -10 0 q-5 8 -10 0 q-5 16 -10 0 q-5 8 -10 0 q-5 12 -10 0 q-5 8 -10 0 q-5 18 -10 0 q-5 8 -10 0 q-5 12 -10 0 q-5 9 -10 0 z" fill="#ffffff"/>
+  ${pearls}${fl.join("")}`}
+function drawCake(){
+  $("#cake").innerHTML=`<defs>
+   <linearGradient id="cream" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#efd9b4"/></linearGradient>
+   <linearGradient id="blueC" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#cfe0ff"/><stop offset="1" stop-color="#9db8f2"/></linearGradient>
+   <radialGradient id="pearl" cx=".35" cy=".35"><stop offset="0" stop-color="#fffbe9"/><stop offset="1" stop-color="#d9b062"/></radialGradient>
+   <radialGradient id="flame" cx=".5" cy=".7"><stop offset="0" stop-color="#fff7d0"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#ff8a3d"/></radialGradient>
+   <linearGradient id="plate" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f1ea"/><stop offset="1" stop-color="#b9b3a6"/></linearGradient>
+   <linearGradient id="blade" x1="0" x2="1"><stop offset="0" stop-color="#e9edf5"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa3b5"/></linearGradient>
+   <clipPath id="cl"><rect x="0" y="0" width="160" height="300"/></clipPath><clipPath id="cr"><rect x="160" y="0" width="160" height="300"/></clipPath>
+  </defs>
+  <ellipse cx="160" cy="262" rx="140" ry="16" fill="rgba(0,0,0,.45)"/><ellipse cx="160" cy="256" rx="132" ry="13" fill="url(#plate)"/>
+  <g id="inner" opacity="${cut?1:0}">
+   <rect x="142" y="174" width="36" height="76" fill="#e9c48a"/><rect x="142" y="196" width="36" height="5" fill="#fff6e6"/><rect x="142" y="201" width="36" height="3" fill="#d8476a"/><rect x="142" y="222" width="36" height="5" fill="#fff6e6"/><rect x="142" y="227" width="36" height="3" fill="#d8476a"/>
+   <rect x="146" y="112" width="28" height="60" fill="#f0d39e"/><rect x="146" y="134" width="28" height="4" fill="#fff6e6"/><rect x="146" y="152" width="28" height="4" fill="#fff6e6"/>
+  </g>
+  <g id="cakeL" clip-path="url(#cl)" style="transition:transform 1s cubic-bezier(.3,1.4,.5,1);transform-origin:160px 250px;${cut?"transform:translateX(-22px) rotate(-3deg)":""}">${cakeBody()}</g>
+  <g id="cakeR" clip-path="url(#cr)" style="transition:transform 1s cubic-bezier(.3,1.4,.5,1);transform-origin:160px 250px;${cut?"transform:translateX(22px) rotate(3deg)":""}">${cakeBody()}</g>
+  <g id="knife" style="transform:translate(0,-170px);opacity:0;transition:transform .7s cubic-bezier(.6,0,.4,1),opacity .3s">
+   <path d="M156 60 L164 60 L166 230 Q160 246 154 230 Z" fill="url(#blade)" stroke="#8b93a6" stroke-width=".6"/><rect x="153" y="18" width="14" height="44" rx="4" fill="#2a2235"/><rect x="153" y="56" width="14" height="6" fill="#e8c27a"/>
+  </g>`}
+drawCake();
+function heartsOut(n){const r=$("#cake").getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.55;for(let i=0;i<n;i++){const h=document.createElement("span");h.className="fheart";h.textContent="♥";
+  h.style.left=cx+"px";h.style.top=cy+"px";h.style.setProperty("--dx",((Math.random()-.5)*innerWidth*.9).toFixed(0)+"px");h.style.setProperty("--dy",(-(innerHeight*.45+Math.random()*innerHeight*.4)).toFixed(0)+"px");
+  h.style.setProperty("--r",((Math.random()-.5)*80).toFixed(0)+"deg");h.style.fontSize=(16+Math.random()*30).toFixed(0)+"px";h.style.color=["#ff8fb3","#e8c27a","#ff5c8a","#f6e2b3","#9db8ff"][i%5];h.style.animationDelay=(Math.random()*.6).toFixed(2)+"s";h.style.animationDuration=(2.4+Math.random()*1.6).toFixed(2)+"s";
+  document.body.appendChild(h);setTimeout(()=>h.remove(),5000)}}
+function doCut(){if(cut||!blown)return;cut=true;mark("cut");unlockAudio();
+  const k=$("#knife");k.style.opacity="1";requestAnimationFrame(()=>{k.style.transform="translate(0,20px)"});
+  setTimeout(()=>{$("#inner").style.transition="opacity .5s";$("#inner").setAttribute("opacity","1");$("#cakeL").style.transform="translateX(-22px) rotate(-3deg)";$("#cakeR").style.transform="translateX(22px) rotate(3deg)";k.style.opacity="0";
+    heartsOut(36);const r=$("#cake").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.5,200);playHB();fireworks(12000);
+    $("#cakeHint").textContent="Happy birthday, my queen.";setTimeout(()=>{$("#toDay").style.display="inline-flex"},2500)},700)}
+$("#cake").addEventListener("click",()=>{primeHB();if(!blown){blown=true;mark("cake");drawCake();unlockAudio();chime();const r=$("#cake").getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height*.3,60);$("#cakeHint").textContent="Wish made. Now swipe down across the cake to cut it.";return}doCut()});
+let sy=null,swiped=false;$("#cake").addEventListener("pointerdown",e=>{sy=e.clientY;swiped=false;primeHB()});$("#cake").addEventListener("pointermove",e=>{if(sy!=null&&e.clientY-sy>40)swiped=true});addEventListener("pointerup",()=>{if(swiped&&blown){swiped=false;doCut()}sy=null});
+$("#qcard").addEventListener("pointerdown",()=>primeHB());
+$("#toDay").onclick=()=>{hbA.pause();go("day");startSong()};
+
+/* ================= THE DAY ================= */
+let obs=null,dayBuilt=false;
+function renderDay(){if(!dayBuilt){dayBuilt=true;
+  buildGallery();
+  $("#vbox").innerHTML=VIDEO?`<video id="vid" src="${VIDEO}" poster="video/poster.jpg" controls playsinline preload="metadata"></video>`:'<div><p class="serif" style="font-size:30px;color:var(--gold2)">Coming very soon</p><p class="mute small">A video from me will appear right here.</p></div>';
+  $("#letterBox").innerHTML=LETTER?esc(LETTER)+'<div class="shayari">'+esc(SHAYARI)+'</div>'+esc(LETTER2)+'<p class="sig">Taroj,<br>Bhondu</p>':'My dearest Rukaiyya,\n\nThe right words for you are still finding their way onto paper. You deserve every one of them to be perfect.\n\nCome back to this page soon. Your letter will be waiting here.<p class="sig">Forever yours,<br>Bhondu</p>';
+  obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");obs.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll("#day .reveal-up").forEach(el=>obs.observe(el))}
+  fillNotes();setEnv();
+  renderPromises();renderCalLock();buildExtra()}
+$("#day").addEventListener("click",e=>{const a=e.target.closest(".nav a");if(!a)return;e.preventDefault();const t=document.querySelector(a.getAttribute("href"));if(t)t.scrollIntoView({behavior:"smooth"})});
+
+function renderPromises(){const used=Object.keys(S.promises).length;$("#prCount").textContent=`${20-used} of 20 left`;
+  $("#prom").innerHTML=PROMISES.map((p,i)=>`<button class="pr${S.promises[i]?" used":""}" data-i="${i}"><span class="n">No. ${i+1}</span>${esc(p)}</button>`).join("")}
+let pending=null;
+$("#prom").addEventListener("click",e=>{const b=e.target.closest(".pr");if(!b)return;const i=b.dataset.i;if(S.promises[i])return;
+  if(pending!==i){pending=i;document.querySelectorAll(".pr").forEach(x=>x.style.outline="");b.style.outline="1px solid var(--gold)";b.querySelector(".n").textContent=`No. ${+i+1} · tap again to redeem`;return}
+  pending=null;S.promises[i]=now();save();chime();const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,70);renderPromises()});
+
+/* ================= 3 QUESTIONS & CALENDAR ================= */
+let fk=0;
+function renderCalLock(){if(S.calendar){$("#calLock").style.display="none";$("#calOpen").style.display="block";buildCal();return}
+  $("#qText").textContent=FINAL[fk].q;$("#qProg").style.width=fk/3*100+"%";$("#qIn").value="";$("#qMsg").textContent="";$("#qIn").inputMode=fk===2?"numeric":"text"}
+$("#qForm").addEventListener("submit",e=>{e.preventDefault();const a=$("#qIn").value.toUpperCase().replace(/[^A-Z0-9 ]/g,"").trim().replace(/\s+/g," ");
+  if(FINAL[fk].ok(a)){chime();fk++;if(fk>=3){S.calendar=now();save();fireworks(5000);renderCalLock();setTimeout(()=>$("#s-cal").scrollIntoView({behavior:"smooth"}),200)}else renderCalLock()}
+  else{const c=$("#calLock");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");$("#qMsg").textContent="Not that. Take a breath, try again."}});
+const pad=n=>String(n).padStart(2,"0");
+let calBuilt=false;
+function buildCal(){if(calBuilt)return;calBuilt=true;
+  $("#keys").innerHTML=KEYDATES.map(k=>{const s=`2027${pad(k.m+1)}${pad(k.d)}`,e=new Date(2027,k.m,k.d+1),en=`${e.getFullYear()}${pad(e.getMonth()+1)}${pad(e.getDate())}`;
+    const u="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(k.t)+"&dates="+s+"/"+en+"&details="+encodeURIComponent("Ruqsain")+"&recur="+encodeURIComponent("RRULE:FREQ=YEARLY");
+    return `<a class="btn" href="${u}" target="_blank" rel="noopener"><span>${esc(k.t)}</span><span>${k.d} ${MONTHS[k.m].slice(0,3)} · Add</span></a>`}).join("");
+  const crown='<svg class="crown" viewBox="0 0 54 40" aria-hidden="true"><path d="M4 34 L8 10 L19 22 L27 4 L35 22 L46 10 L50 34 Z" fill="none" stroke="#e8c27a" stroke-width="1.5"/><circle cx="27" cy="4" r="2.5" fill="#5b8cff"/><circle cx="8" cy="10" r="2" fill="#e8c27a"/><circle cx="46" cy="10" r="2" fill="#e8c27a"/><path d="M4 34 H50" stroke="#e8c27a" stroke-width="1.5"/></svg>';
+  $("#months").innerHTML=MONTHS.map((M,m)=>{const first=(new Date(2027,m,1).getDay()+6)%7,days=new Date(2027,m+1,0).getDate(),ks=KEYDATES.filter(k=>k.m===m);let g=["M","T","W","T","F","S","S"].map(h=>`<span class="h">${h}</span>`).join("");for(let i=0;i<first;i++)g+="<span></span>";
+    for(let d=1;d<=days;d++){const k=ks.find(x=>x.d===d);g+=`<span class="d${k?" k":""}"${k?` title="${esc(k.t)}"`:""}>${d}</span>`}
+    const f=`img/m${pad(m+1)}.jpg`;
+    return `<article class="mo${m===10?" nov":""}" style="--mbg:${SEASON[m].bg}" data-m="${m}"><canvas class="season"></canvas><div class="ph"><div class="bgb" style="background-image:url(${f})"></div><img src="${f}" alt="Us, ${M}" loading="lazy"></div><div>${m===10?crown:""}<p class="mname">${M}</p><p class="mseason">${esc(SEASON[m].n)} · 2027</p><div class="g7">${g}</div><p class="mnotes">${ks.map(k=>k.d+" · "+esc(k.t)).join("<br>")}${m===10?"<br>Twenty-one, and still my queen":""}</p><button class="wp" data-m="${m}">Save as wallpaper</button></div></article>`}).join("");
+  document.querySelectorAll(".mo").forEach(el=>seasonObs.observe(el))}
+
+/* ---------- seasonal particles ---------- */
+const live=new Map();
+const seasonObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!live.has(e.target))live.set(e.target,makeSeason(e.target))}else live.delete(e.target)}),{rootMargin:"100px"});
+const reduceM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function makeSeason(el){const c=el.querySelector("canvas.season"),x=c.getContext("2d"),m=+el.dataset.m,t=SEASON[m].t;let W=0,H=0;const fit=()=>{const d=Math.min(2,devicePixelRatio||1);W=el.clientWidth;H=el.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};fit();
+  const cnt={snow:120,snowlight:45,blossom:40,flowers:45,sun:30,rain:110,rainheavy:220,rainlight:45,leaveslight:16,leaves:42,bday:70,xmas:70,night:110}[t];
+  const P=[];const R=(a,b)=>a+Math.random()*(b-a);
+  const spawn=(top)=>{const p={x:R(0,W),y:top?R(-H,0):R(0,H),r:R(0,6.28),s:R(.5,1.5),k:Math.random()};
+    if(t.startsWith("snow")||t==="xmas"){p.vy=R(20,55)*(t==="snowlight"?.6:1);p.size=R(1,t==="snow"?3.4:2.4)}
+    else if(t.startsWith("rain")){p.vy=R(380,620)*(t==="rainlight"?.7:1);p.len=R(10,22)}
+    else if(t==="blossom"||t==="flowers"){p.vy=R(18,42);p.size=R(4,8);p.col=t==="blossom"?["#ffc6d9","#ffd9e6","#ffffff"][Math.floor(p.k*3)]:["#ff9fc0","#ffd36e","#c9a7ff","#9ed3ff","#ffffff"][Math.floor(p.k*5)]}
+    else if(t==="sun"){p.vy=-R(6,16);p.size=R(1,2.6)}
+    else if(t==="night"){p.vy=0;p.size=R(.5,1.7)}
+    else if(t.startsWith("leaves")){p.vy=R(26,50);p.size=R(6,11);p.col=["#d9822b","#b5531f","#e8b34a","#8f3a1c"][Math.floor(p.k*4)]}
+    else if(t==="bday"){if(p.k<.25){p.kind="balloon";p.vy=-R(18,34);p.size=R(12,18);p.col=["#e8c27a","#5b8cff","#ff8fb3","#f7f1e3"][Math.floor(Math.random()*4)];p.y=top?H+R(0,H):R(0,H)}else if(p.k<.6){p.kind="conf";p.vy=R(30,70);p.size=R(3,6);p.col=["#e8c27a","#f6e2b3","#5b8cff","#ff8fb3","#fff"][Math.floor(Math.random()*5)]}else{p.kind="spark";p.vy=0;p.size=R(1,2.4)}}
+    return p};
+  for(let i=0;i<cnt;i++)P.push(spawn(false));
+  const lights=[];if(t==="xmas")for(let i=0;i<26;i++)lights.push({x:i/25,c:["#ffd36e","#ff6b6b","#7be0a8","#9ed3ff"][i%4],ph:Math.random()*6});
+  const petal=(p,col)=>{x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=col;x.beginPath();x.ellipse(0,0,p.size,p.size*.55,0,0,7);x.fill();x.restore()};
+  return(dt,T)=>{if(el.clientWidth!==W||el.clientHeight!==H)fit();x.clearRect(0,0,W,H);
+    if(t==="sun"){const g=x.createRadialGradient(W*.85,0,0,W*.85,0,W*.7);g.addColorStop(0,"rgba(255,214,140,"+(.28+Math.sin(T*1.2)*.06)+")");g.addColorStop(1,"rgba(255,214,140,0)");x.fillStyle=g;x.fillRect(0,0,W,H)}
+    if(t==="rainlight"){x.save();x.globalAlpha=.16+Math.sin(T*.6)*.05;x.lineWidth=10;["#ff6b6b","#ffb36b","#ffe46b","#7be0a8","#6bb8ff","#a98bff"].forEach((c,i)=>{x.strokeStyle=c;x.beginPath();x.arc(W*.78,H*1.05,Math.max(1,W*.42-i*10),Math.PI,Math.PI*2);x.stroke()});x.restore()}
+    if(t==="xmas"){x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=1;x.beginPath();for(let i=0;i<=40;i++){const px=i/40*W,py=14+Math.sin(i/40*Math.PI*3)*8;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();lights.forEach(l=>{const px=l.x*W,py=14+Math.sin(l.x*Math.PI*3)*8+5,a=.5+.5*Math.sin(T*3+l.ph);x.fillStyle=l.c;x.globalAlpha=.4+a*.6;x.beginPath();x.arc(px,py,3.2,0,7);x.fill();x.globalAlpha=a*.3;x.beginPath();x.arc(px,py,9,0,7);x.fill();x.globalAlpha=1})}
+    for(const p of P){p.y+=p.vy*dt*(reduceM?0:1);p.r+=dt*p.s;
+      if(t.startsWith("snow")||t==="xmas"){p.x+=Math.sin(T+p.k*9)*12*dt;x.fillStyle="rgba(255,255,255,.85)";x.beginPath();x.arc(p.x,p.y,p.size,0,7);x.fill()}
+      else if(t.startsWith("rain")){p.x-=p.vy*.12*dt;x.strokeStyle="rgba(190,215,255,.6)";x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x+p.len*.12,p.y-p.len);x.stroke();if(p.y>H-2&&Math.random()<.3){x.strokeStyle="rgba(170,200,255,.3)";x.beginPath();x.ellipse(p.x,H-3,5,1.5,0,0,7);x.stroke()}}
+      else if(t==="blossom"||t==="flowers"){p.x+=Math.sin(T*1.3+p.k*9)*24*dt;petal(p,p.col)}
+      else if(t==="night"){x.fillStyle="rgba(230,238,255,"+(.25+.75*Math.abs(Math.sin(T*1.3+p.k*30)))+")";x.beginPath();x.arc(p.x,p.y,p.size,0,7);x.fill()}
+      else if(t==="sun"){p.x+=Math.sin(T+p.k*9)*8*dt;x.fillStyle="rgba(255,226,160,"+(.35+.35*Math.sin(T*2+p.k*9))+")";x.beginPath();x.arc(p.x,p.y,p.size,0,7);x.fill()}
+      else if(t.startsWith("leaves")){p.x+=Math.sin(T*1.1+p.k*9)*40*dt;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.beginPath();x.moveTo(0,-p.size);x.quadraticCurveTo(p.size*.8,0,0,p.size);x.quadraticCurveTo(-p.size*.8,0,0,-p.size);x.fill();x.strokeStyle="rgba(0,0,0,.25)";x.beginPath();x.moveTo(0,-p.size);x.lineTo(0,p.size);x.stroke();x.restore()}
+      else if(t==="bday"){if(p.kind==="balloon"){p.x+=Math.sin(T+p.k*9)*10*dt;x.strokeStyle="rgba(255,255,255,.35)";x.beginPath();x.moveTo(p.x,p.y+p.size*1.2);x.quadraticCurveTo(p.x+5,p.y+p.size*2,p.x,p.y+p.size*3);x.stroke();x.fillStyle=p.col;x.beginPath();x.ellipse(p.x,p.y,p.size,p.size*1.2,0,0,7);x.fill();x.fillStyle="rgba(255,255,255,.35)";x.beginPath();x.ellipse(p.x-p.size*.35,p.y-p.size*.4,p.size*.22,p.size*.35,-.5,0,7);x.fill()}
+        else if(p.kind==="conf"){p.x+=Math.sin(T*2+p.k*9)*20*dt;x.save();x.translate(p.x,p.y);x.rotate(p.r*2);x.fillStyle=p.col;x.fillRect(-p.size/2,-p.size/4,p.size,p.size/2);x.restore()}
+        else{const a=Math.max(0,Math.sin(T*2.5+p.k*20));x.fillStyle="rgba(255,240,200,"+a+")";x.beginPath();x.moveTo(p.x,p.y-p.size*3*a);x.lineTo(p.x+p.size*.6,p.y);x.lineTo(p.x,p.y+p.size*3*a);x.lineTo(p.x-p.size*.6,p.y);x.fill()}}
+      if(p.y>H+30||p.y<-H*1.2-40||(p.kind==="balloon"&&p.y<-60)||(t==="sun"&&p.y<-10))Object.assign(p,spawn(true),t==="sun"||p.kind==="balloon"?{y:H+20}:{})}}}
+let lastT=performance.now();(function sl(T){const dt=Math.min(.05,(T-lastT)/1000);lastT=T;live.forEach(f=>f(dt,T/1000));requestAnimationFrame(sl)})(lastT);
+
+/* ---------- wallpaper ---------- */
+$("#months").addEventListener("click",async e=>{const b=e.target.closest(".wp");if(!b)return;b.disabled=true;b.textContent="Preparing…";try{await wallpaper(+b.dataset.m)}catch(err){}b.disabled=false;b.textContent="Save as wallpaper"});
+const loadImg=src=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src});
+async function wallpaper(m){const W=1080,H=2340,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");const im=await loadImg(`img/m${pad(m+1)}.jpg`);
+  x.fillStyle="#070e24";x.fillRect(0,0,W,H);const s=Math.min(W/im.width,1440/im.height),iw=im.width*s,ih=im.height*s;x.drawImage(im,(W-iw)/2,90,iw,ih);
+  x.textAlign="center";x.fillStyle="#f6e2b3";x.font="300 120px 'Cormorant Garamond', serif";x.fillText(MONTHS[m],W/2,1660);x.font="400 34px Manrope, sans-serif";x.fillStyle="#9aa6c8";x.fillText("2027  ·  Ruqsain",W/2,1720);
+  const first=(new Date(2027,m,1).getDay()+6)%7,days=new Date(2027,m+1,0).getDate(),cw=128,ox=(W-cw*7)/2+cw/2,oy=1820;x.font="500 28px Manrope";["M","T","W","T","F","S","S"].forEach((h,i)=>{x.fillStyle="#9aa6c8";x.fillText(h,ox+i*cw,oy)});
+  for(let d=1;d<=days;d++){const p=first+d-1,cx=ox+(p%7)*cw,cy=oy+76+Math.floor(p/7)*80,k=KEYDATES.find(q=>q.m===m&&q.d===d);if(k){x.fillStyle="#e8c27a";x.beginPath();x.arc(cx,cy-11,34,0,7);x.fill();x.fillStyle="#1a1205"}else x.fillStyle="#f3efe6";x.font="400 36px Manrope";x.fillText(d,cx,cy)}
+  const blob=await new Promise(r=>c.toBlob(r,"image/png")),name=`Ruqsain-${MONTHS[m]}-2027.png`;
+  if(dl){try{await dl.save({filename:name,data:blob});return}catch(e){if(e&&e.code==="declined")return}}
+  $("#vImg").src=URL.createObjectURL(blob);$("#viewer").classList.add("on")}
+$("#vClose").onclick=()=>$("#viewer").classList.remove("on");
+
+
+/* envelope */
+function setEnv(){const opened=!!S.letterOpen;$("#envwrap").hidden=opened;$("#letterBox").hidden=!opened}
+$("#env2").addEventListener("click",()=>{const e=$("#env2");if(e.classList.contains("open"))return;e.classList.add("open");chime();$("#envhint").textContent="";
+  setTimeout(()=>{const r=e.getBoundingClientRect();sparkle(r.left+r.width/2,r.top,40)},700);
+  setTimeout(()=>{$("#envwrap").classList.add("gone")},1700);
+  setTimeout(()=>{$("#envwrap").hidden=true;const l=$("#letterBox");l.hidden=false;l.classList.add("unfold");if(!S.letterOpen){S.letterOpen=now();save()}l.scrollIntoView({behavior:"smooth",block:"start"})},2300)});
+/* ================= 2026 TIMELINE ================= */
+const AR={"01-01":0.75,"01-02":0.75,"01-03":0.749,"02-01":0.75,"02-02":0.75,"02-03":0.75,"02-04":0.562,"02-05":1.333,"02-06":0.75,"02-07":1.333,"02-08":1.333,"02-09":0.75,"03-01":1.333,"03-02":1.333,"03-03":0.75,"03-04":0.75,"04-01":0.75,"04-02":0.75,"04-03":0.75,"04-04":1.333,"04-05":1.333,"04-06":0.75,"04-07":0.75,"04-08":0.75,"04-09":0.75,"04-10":0.75,"04-11":0.75,"04-12":0.75,"05-01":1.333,"05-02":0.75,"05-03":1.333,"05-04":1.333,"05-05":0.75,"05-06":0.75,"05-07":0.75,"05-08":0.75,"05-09":0.75,"05-10":0.75,"05-11":0.75,"05-12":0.75,"05-13":1.333,"05-14":0.75,"05-15":0.75,"05-16":0.75,"05-17":0.75,"05-18":0.75,"05-19":0.75,"05-20":0.75,"05-21":0.75,"05-22":0.75,"05-23":0.75,"05-24":0.75,"06-01":1.333,"06-02":0.75,"06-03":0.75,"06-04":1.333,"06-05":0.75,"06-06":0.75,"06-07":0.75,"06-08":0.75,"06-09":1.333,"07-01":1.333,"07-02":1.333,"07-03":1.333,"07-04":1.333,"07-05":0.75,"07-06":1.333,"07-07":0.75,"07-08":0.75,"07-09":0.75,"07-10":1.333,"07-11":0.75,"07-12":1.333,"07-13":1.333,"07-14":1.333,"07-15":0.75,"08-01":0.75,"08-02":0.75,"08-03":0.75,"08-04":0.75,"08-05":0.75,"08-06":0.75,"08-07":0.75,"08-08":0.75,"08-09":1.333,"08-10":0.75,"08-11":0.75,"08-12":1.333,"08-13":1.333,"08-14":1.333,"08-15":0.75,"08-16":0.562,"08-17":0.75,"08-18":1.333,"08-19":1.333,"08-20":0.75,"08-21":1.333,"08-22":1.333,"08-23":0.75,"08-24":0.75,"08-25":0.75,"08-26":0.75,"08-27":0.75,"08-28":0.75,"08-29":0.75,"08-30":0.75,"08-31":0.75,"ld-01":0.46,"ld-02":0.46,"ld-03":0.46,"ld-04":0.46,"ld-05":0.46,"ld-06":0.46,"ld-07":0.46,"ld-08":0.46,"ld-09":0.46,"ld-10":0.46,"ld-11":0.46};
+const R_=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const GAL=[
+ {k:"01",name:"January",sub:"Winter, and the year begins with you",s:0,n:3,cover:1,m:[
+   {t:"The year begins",p:R_(1,3),q:"What's the first thing you remember us doing together this year?"}]},
+ {k:"02",name:"February",sub:"The last of the cold",s:1,n:9,cover:3,m:[
+   {t:"Late nights and little trips",p:R_(1,9),q:"Which February day still makes you smile when you think about it?"}]},
+ {k:"03",name:"March",sub:"Spring, and Eid together",s:2,n:4,cover:4,m:[
+   {t:"Eid",p:[4,3],q:"What do you remember most about Eid with me this year?"},
+   {t:"Movies and train rides",p:[1,2],q:"Tell me one thing I did that day that you secretly loved."}]},
+ {k:"04",name:"April",sub:"4 April · the day we became us",s:3,n:12,cover:12,m:[
+   {t:"4 April · our nisbat",p:R_(1,4),q:"How did you feel the moment our nisbat was done?"},
+   {t:"The days after",p:R_(5,11),q:"What changed between us after the nisbat?"},
+   {t:"Ruqsain, framed",p:[12],q:"If our story had a title, what would you call it?"}]},
+ {k:"05",name:"May",sub:"Summer sun, and Bhondu's birthday",s:4,n:24,cover:20,m:[
+   {t:"Early May",p:R_(1,8),q:"Which of these days would you live again?"},
+   {t:"Long summer evenings",p:R_(9,16),q:"What's your favourite kind of evening with me?"},
+   {t:"Late May · Bhondu's birthday",p:R_(17,24),q:"Be honest: what was the best part of my birthday?"}]},
+ {k:"06",name:"June",sub:"The first rains",s:5,n:9,cover:3,m:[
+   {t:"Adventures, a certificate, the first rain",p:R_(1,9),q:"Which June moment are you proudest of?"}]},
+ {k:"07",name:"July",sub:"Deep monsoon, and every ride in the rain",s:6,n:15,cover:7,m:[
+   {t:"Rainy rides and days at home",p:R_(1,8),q:"What's the best thing about getting soaked in the rain with me?"},
+   {t:"The forest roads",p:R_(9,15),q:"Where should our next trip be?"}]},
+ {k:"08",name:"August",sub:"The nisbat, home, the hills, and goodbye",s:7,n:31,cover:6,m:[
+   {t:"4 & 5 August · the nisbat functions",p:R_(1,8),q:"What did you feel when our families came together?"},
+   {t:"Home days, at my home",p:R_(9,15),q:"What do you miss most about being at my home?"},
+   {t:"The hilltop",p:R_(16,19),q:"What were you thinking, standing up there with me?"},
+   {t:"The last days",p:R_(20,31),q:"What would you say to me at the airport, if you could say it again?"}],end:"…and then, the distance."},
+ {k:"ld",name:"The long distance",sub:"20 August to now · India and Ireland",s:12,n:11,cover:11,ld:true,m:[
+   {t:"Same screen, different skies",p:R_(1,11),q:"What gets you through the days we're apart?"}],end:"Miles apart. Still the same screen, still us."}
+];
+const gf=(c,i)=>`${c.k}-${pad(i)}`;
+const wrote=c=>Object.keys(S.notes).some(k=>S.notes[k]&&(k===`m:${c.k}`||k.startsWith(`q:${c.k}-`)||k.startsWith(`p:${c.k}-`)));
+function buildGallery(){
+  $("#gal").innerHTML=GAL.map((c,ci)=>{const pics=[c.cover,(c.cover%c.n)+1,((c.cover+1)%c.n)+1].filter((v,i,a)=>a.indexOf(v)===i).slice(0,c.n>2?3:c.n);
+    const stack=pics.slice().reverse().map((p,j,arr)=>{const f=gf(c,p),r=arr.length===1?0:[-8,7,-2][j];return `<img src="img/g/${f}.jpg" alt="" loading="lazy" decoding="async" style="aspect-ratio:${AR[f]||.75};--r:${r}deg;z-index:${j+1}">`}).join("");
+    return `<article class="tc reveal-up${c.ld?" ldc":""}" style="--mbg:${SEASON[c.s].bg}">
+      <span class="tdot" aria-hidden="true"></span>
+      <button class="raw tcard" data-open="${ci}" aria-label="Open ${esc(c.name)}">
+        <div class="tband" data-m="${c.s}"><canvas class="season"></canvas><div class="stack${c.ld?" phones":""}">${stack}</div></div>
+        <div class="tinfo"><p class="label">${c.ld?"After 20 August":c.name+" 2026"}</p><h3>${esc(c.name)}</h3><p class="mute">${esc(c.sub)}</p>
+        <p class="tmeta"><span>${c.n} photos · ${c.m.length} ${c.m.length>1?"moments":"moment"}</span><span class="topen">${wrote(c)?"✓ You wrote here":"Open"} →</span></p></div>
+      </button></article>`}).join("");
+  document.querySelectorAll("#gal .tband").forEach(el=>seasonObs.observe(el));
+  document.querySelectorAll("#gal img").forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add("ld")})}
+document.addEventListener("load",e=>{if(e.target.tagName==="IMG")e.target.classList.add("ld")},true);
+function fillNotes(){if($("#mv").classList.contains("on"))document.querySelectorAll("#mv textarea[data-k]").forEach(t=>{if(document.activeElement!==t)t.value=S.notes[t.dataset.k]||""})}
+$("#gal").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openMonth(+b.dataset.open)});
+/* month story */
+let mvI=-1,clk=null;
+function openMonth(ci){const c=GAL[ci];mvI=ci;const nx=GAL[ci+1];
+  const slides=m=>m.p.map((p,j)=>{const f=gf(c,p);return `<button class="raw sl2${c.ld?" ph":""}" data-c="${c.k}" data-i="${p}" aria-label="View photo ${j+1} full size"><span class="bgb" style="background-image:url(img/g/${f}.jpg)"></span><img src="img/g/${f}.jpg" alt="${esc(c.name)}" ${j>1?'loading="lazy"':""} decoding="async"></button>`}).join("");
+  $("#mvin").innerHTML=`
+    <header class="mvhead" data-m="${c.s}" style="--mbg:${SEASON[c.s].bg}"><canvas class="season"></canvas>
+      <div class="mvbar"><button id="mvBack">‹ All months</button><span class="small mute">${ci+1} of ${GAL.length}</span></div>
+      <div class="mvtitle"><p class="label">${c.ld?"After 20 August":c.name+" 2026"}</p><h2 class="mvname">${esc(c.name)}</h2><p class="mute">${esc(c.sub)}</p>
+      ${c.ld?`<div class="clocks"><div><span class="small mute">India</span><b id="tIN">--:--</b></div><div class="sep">♥</div><div><span class="small mute">Ireland</span><b id="tIE">--:--</b></div></div>`:""}</div>
+    </header>
+    <div class="mtl">${c.m.map((m,mi)=>`
+      <section class="mo2 reveal-up">
+        <span class="mdot" aria-hidden="true"></span>
+        <p class="label">Moment ${mi+1}</p><h3 class="mt2">${esc(m.t)}</h3>
+        <div class="car" data-n="${m.p.length}">${slides(m)}</div>
+        ${m.p.length>1?`<p class="cnt2"><span>1</span> / ${m.p.length} · swipe</p>`:""}
+        <div class="ask"><p class="askq">${esc(m.q)}</p><textarea data-k="q:${c.k}-${mi}" placeholder="Write it here, only I will read it…" aria-label="${esc(m.q)}"></textarea><p class="saved"></p></div>
+      </section>`).join("")}
+      <section class="mo2 reveal-up"><span class="mdot" aria-hidden="true"></span><p class="label">And finally</p>
+        <div class="ask"><p class="askq">If you had to describe ${c.ld?"these months apart":esc(c.name)} in one line, what would it be?</p><textarea data-k="m:${c.k}" placeholder="One line…" aria-label="Your line for ${esc(c.name)}"></textarea><p class="saved"></p></div></section>
+    </div>
+    ${c.end?`<p class="serif mvend reveal-up">${esc(c.end)}</p>`:""}
+    <div class="mvnext">${nx?`<button class="raw nxcard" data-next="${ci+1}"><img src="img/g/${gf(nx,nx.cover)}.jpg" alt="" loading="lazy"><span><span class="label">Next</span><b>${esc(nx.name)}</b></span><span class="arr">→</span></button>`:`<p class="serif" style="font-size:28px;color:var(--gold2);text-align:center;margin:0 0 14px">That's our year, so far.</p>`}
+      <button class="ghostb" id="mvBack2">Back to all months</button></div>`;
+  const mv=$("#mv");mv.classList.add("on");mv.scrollTop=0;document.body.classList.add("lock");
+  fillNotes();
+  document.querySelectorAll("#mv .reveal-up").forEach(el=>mvObs.observe(el));
+  seasonObs.observe($("#mv .mvhead"));
+  document.querySelectorAll("#mv .car").forEach(car=>{let t=null;car.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const s=car.children[0];if(!s)return;const i=Math.round(car.scrollLeft/(s.offsetWidth+12))+1;const c2=car.nextElementSibling;if(c2&&c2.classList.contains("cnt2"))c2.firstElementChild.textContent=Math.min(i,+car.dataset.n)},80)},{passive:true})});
+  document.querySelectorAll("#mv img").forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add("ld")});
+  clearInterval(clk);if(c.ld){const tick=()=>{try{const o={hour:"2-digit",minute:"2-digit",hour12:false};$("#tIN").textContent=new Date().toLocaleTimeString([], {...o,timeZone:"Asia/Kolkata"});$("#tIE").textContent=new Date().toLocaleTimeString([], {...o,timeZone:"Europe/Dublin"})}catch(e){}};tick();clk=setInterval(tick,15000)}
+}
+const mvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");mvObs.unobserve(e.target)}}),{root:null,threshold:.1});
+function closeMonth(){flushNotes();$("#mv").classList.remove("on");document.body.classList.remove("lock");clearInterval(clk);const h=$("#mv .mvhead");if(h){seasonObs.unobserve(h);live.delete(h)}setTimeout(()=>{if(!$("#mv").classList.contains("on"))$("#mvin").innerHTML=""},500);buildGallery();document.querySelectorAll("#gal .reveal-up").forEach(el=>el.classList.add("vis"));const card=document.querySelector(`#gal [data-open="${mvI}"]`);if(card)card.scrollIntoView({block:"center"})}
+$("#mv").addEventListener("click",e=>{if(e.target.closest("#mvBack,#mvBack2"))return closeMonth();const n=e.target.closest("[data-next]");if(n){flushNotes();const h=$("#mv .mvhead");if(h){seasonObs.unobserve(h);live.delete(h)}openMonth(+n.dataset.next);return}
+  const b=e.target.closest(".sl2[data-c]");if(b)openLB(GAL.find(c=>c.k===b.dataset.c),+b.dataset.i)});
+const nt={};
+function flushNotes(){for(const k in nt){clearTimeout(nt[k]);const t=document.querySelector(`#mv textarea[data-k="${k}"]`);if(t){S.notes[k]=t.value.slice(0,2000)}delete nt[k];save()}}
+$("#mv").addEventListener("input",e=>{const t=e.target.closest("textarea[data-k]");if(!t)return;const sv=t.nextElementSibling,k=t.dataset.k;sv.textContent="Saving…";clearTimeout(nt[k]);nt[k]=setTimeout(()=>{delete nt[k];S.notes[k]=t.value.slice(0,2000);save();sv.textContent="Saved ♥"},900)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#mv").classList.contains("on")&&!$("#lb").classList.contains("on"))closeMonth()});
+/* lightbox */
+let lbC=null,lbI=0,lbT=null,lbNT=null;
+function openLB(c,i){lbC=c;$("#lbt").innerHTML=Array.from({length:c.n},(_,j)=>`<div class="sl"><img src="img/g/${gf(c,j+1)}.jpg" alt="${esc(c.name)}, photo ${j+1}" ${Math.abs(j+1-i)>2?'loading="lazy"':""} decoding="async"></div>`).join("");
+  $("#lb").classList.add("on");requestAnimationFrame(()=>{const t=$("#lbt");t.scrollTo({left:(i-1)*t.clientWidth,behavior:"instant"});setLB(i)})}
+function setLB(i){saveLBNote();lbI=i;const f=gf(lbC,i);$("#lbc").textContent=`${lbC.name} · ${i} of ${lbC.n}`;$("#lbn").value=S.notes["p:"+f]||"";$("#lbs").textContent=""}
+function saveLBNote(){if(lbNT){clearTimeout(lbNT);lbNT=null;const f=gf(lbC,lbI);S.notes["p:"+f]=$("#lbn").value.slice(0,1000);save()}}
+$("#lbt").addEventListener("scroll",()=>{clearTimeout(lbT);lbT=setTimeout(()=>{const t=$("#lbt"),i=Math.round(t.scrollLeft/t.clientWidth)+1;if(i!==lbI)setLB(i)},90)},{passive:true});
+$("#lbn").addEventListener("input",()=>{$("#lbs").textContent="Saving…";clearTimeout(lbNT);lbNT=setTimeout(()=>{lbNT=1;saveLBNote();$("#lbs").textContent="Saved"},800)});
+const lbGo=d=>{const t=$("#lbt"),i=Math.min(lbC.n,Math.max(1,lbI+d));t.scrollTo({left:(i-1)*t.clientWidth,behavior:"smooth"})};
+$("#lbp").onclick=()=>lbGo(-1);$("#lbnx").onclick=()=>lbGo(1);
+function closeLB(){saveLBNote();$("#lb").classList.remove("on");$("#lbt").innerHTML="";const b=document.querySelector(`#gal .gi[data-c="${lbC.k}"][data-i="${lbI}"]`);if(b&&S.notes["p:"+gf(lbC,lbI)]&&!b.querySelector(".dot"))b.insertAdjacentHTML("beforeend",'<span class="dot" aria-hidden="true"></span>')}
+$("#lbx").onclick=closeLB;
+addEventListener("keydown",e=>{if(!$("#lb").classList.contains("on")||document.activeElement===$("#lbn"))return;if(e.key==="ArrowLeft")lbGo(-1);if(e.key==="ArrowRight")lbGo(1);if(e.key==="Escape")closeLB()});
+/* our song */
+const song=$("#song");let songTried=false;
+function playSong(){try{const p=song.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+song.addEventListener("play",()=>$("#vinyl").classList.add("spin"));song.addEventListener("pause",()=>$("#vinyl").classList.remove("spin"));
+$("#vinyl").onclick=()=>{if(song.paused){playSong()}else song.pause()};
+document.addEventListener("play",e=>{if(e.target.id==="vid"){song.pause();if(!S.video){S.video=now();save()}}},true);
+function startSong(){if(songTried)return;songTried=true;playSong();const t=$("#nowp");t.classList.add("on");setTimeout(()=>t.classList.remove("on"),4500)}
+
+/* ================= EXTRA SURPRISES ================= */
+const ENVS=[
+ ["you miss me","Close your eyes for a second. I'm closer than the map says.\n\nEvery night, wherever I am, the last thing on my mind is you. So call me, right now. That's an order from your Bhondu."],
+ ["you can't sleep","Count backwards from twenty, one for every year of you.\n\nStill awake? Text me. I'll stay up with you. I always will."],
+ ["you're angry with me","You're right.\n\n(Yes, already. Use promise No. 9 if you need it in writing.)\n\nI'm sorry for whatever I did, and I'll say it properly the moment you tell me what it was."],
+ ["you need a smile","Picture me in that ridiculous hat in the shop mirror.\n\nThat face is yours to laugh at, any time you want. I'll make it again on video if you ask."],
+ ["you're proud of yourself","I knew you would be.\n\nI'm prouder of you than you'll ever know. Go get yourself a vada pav, you've earned it, and send me a photo."]
+];
+const SINCE=[{t:"since our first kiss",d:new Date(2024,10,30)},{t:"since our nisbat",d:new Date(2026,3,4)}];
+let extraBuilt=false,cTimer=null;
+function buildExtra(){if(extraBuilt)return;extraBuilt=true;
+  $("#counters").innerHTML=SINCE.map((c,i)=>`<div class="cnt"><div class="big" id="cd${i}">0</div><p class="mute" style="margin:6px 0 0">days ${esc(c.t)}</p><div class="units"><div><b id="ch${i}">0</b><span>hours</span></div><div><b id="cm${i}">0</b><span>minutes</span></div><div><b id="cs${i}">0</b><span>seconds</span></div></div></div>`).join("");
+  const tickC=()=>{const n=Date.now();SINCE.forEach((c,i)=>{let s=Math.max(0,Math.floor((n-c.d)/1000));const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);s-=m*60;$("#cd"+i).textContent=d.toLocaleString();$("#ch"+i).textContent=h;$("#cm"+i).textContent=pad(m);$("#cs"+i).textContent=pad(s)})};tickC();cTimer=setInterval(tickC,1000);
+  renderEnvs();startSky()}
+function renderEnvs(){$("#envs").innerHTML=ENVS.map((e,i)=>`<button class="env${S.envs&&S.envs[i]?" read":""}" data-i="${i}"><span class="small" style="font:400 11px Manrope;letter-spacing:.2em;text-transform:uppercase;color:#8a6420">Open when</span>${esc(e[0])}</button>`).join("")}
+$("#envs").addEventListener("click",e=>{const b=e.target.closest(".env");if(!b)return;const i=b.dataset.i;$("#envtext").innerHTML=`<p style="font-style:italic;color:#8a6420;margin:0 0 12px">Open when ${esc(ENVS[i][0])}</p>`+esc(ENVS[i][1])+'<p class="sig">Bhondu</p>';$("#envread").classList.add("on");if(!S.envs)S.envs={};if(!S.envs[i]){S.envs[i]=now();save()}renderEnvs()});
+$("#envclose").onclick=()=>$("#envread").classList.remove("on");$("#envread").addEventListener("click",e=>{if(e.target.id==="envread")$("#envread").classList.remove("on")});
+/* shooting stars */
+let skyOn=false;function startSky(){if(skyOn)return;skyOn=true;const c=$("#skyc"),x=c.getContext("2d");let W=0,H=0,stars=[],shoot=null,next=1.2,last=performance.now(),paused=false;
+  const fit=()=>{const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.floor(W*H/2600)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6}))};fit();addEventListener("resize",fit);
+  const vis=new IntersectionObserver(es=>{paused=!es[0].isIntersecting});vis.observe($("#sky"));
+  const loop=T=>{requestAnimationFrame(loop);if(paused)return;const dt=Math.min(.05,(T-last)/1000);last=T;x.clearRect(0,0,W,H);
+    for(const s of stars){x.globalAlpha=.35+.65*Math.abs(Math.sin(T/1000+s.p));x.fillStyle="#dfe8ff";x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}x.globalAlpha=1;
+    if(!shoot&&!$("#wishF").classList.contains("on")){next-=dt;if(next<=0){const sx=W*(.15+Math.random()*.7);shoot={x:sx,y:-10,vx:(Math.random()<.5?-1:1)*(140+Math.random()*80),vy:180+Math.random()*80,l:0};next=1.6+Math.random()*1.8;$("#skyhint").textContent="Tap the shooting star!"}}
+    if(shoot){shoot.l+=dt;shoot.x+=shoot.vx*dt;shoot.y+=shoot.vy*dt;const g=x.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*.35,shoot.y-shoot.vy*.35);g.addColorStop(0,"rgba(255,244,214,1)");g.addColorStop(1,"rgba(255,244,214,0)");x.strokeStyle=g;x.lineWidth=2.4;x.beginPath();x.moveTo(shoot.x,shoot.y);x.lineTo(shoot.x-shoot.vx*.35,shoot.y-shoot.vy*.35);x.stroke();
+      x.fillStyle="#fff";x.shadowColor="#f6e2b3";x.shadowBlur=16;x.beginPath();x.arc(shoot.x,shoot.y,3.2,0,7);x.fill();x.shadowBlur=0;if(shoot.y>H+20||shoot.x<-40||shoot.x>W+40){shoot=null;$("#skyhint").textContent="Wait for the next one…"}}};requestAnimationFrame(loop);
+  c.addEventListener("pointerdown",e=>{if(!shoot)return;const r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;const dx=px-shoot.x,dy=py-shoot.y;
+    if(dx*dx+dy*dy<70*70||Math.hypot(px-(shoot.x-shoot.vx*.15),py-(shoot.y-shoot.vy*.15))<70){sparkle(e.clientX,e.clientY,40);chime();shoot=null;$("#skyhint").textContent="";$("#wishF").classList.add("on");setTimeout(()=>$("#wishIn").focus(),300)}})}
+$("#wishF").addEventListener("submit",e=>{e.preventDefault();const v=$("#wishIn").value.trim();if(!v)return;S.wishes=(S.wishes||[]).concat([{t:now(),w:v.slice(0,300)}]);save();$("#wishIn").value="";$("#wishF").classList.remove("on");
+  const r=$("#sky").getBoundingClientRect();add(r.left+r.width/2,r.top+r.height/2,0,0,0);for(let i=0;i<6;i++)setTimeout(()=>sparkle(r.left+r.width*(.2+Math.random()*.6),r.top+r.height*(.2+Math.random()*.4),30),i*150);$("#skyhint").textContent="Sent. Catch another if you have more."});
+$("#wishX").onclick=()=>{$("#wishF").classList.remove("on");$("#skyhint").textContent="Wait for the next one…"};
+
+/* ================= TRACKER ================= */
+const fmt=t=>t?new Date(t).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+function renderTrack(){$("#trSrc").textContent=(db?"Live record. ":"Showing this device only. ")+(S.last?"Last seen "+fmt(S.last):"");
+  const rows=[["Opened the invitation",S.opened]].concat(NAME.map((L,i)=>[`Letter ${L}: ${GAMES[i].name}`,S.letters[i]]),[["Watched the birthday reveal",S.reveal],["Blew out the candles",S.cake],["Cut the cake",S.cut],["Opened your letter",S.letterOpen],["Played your video",S.video]]);
+  let h=rows.map(r=>`<div><span>${esc(r[0])}</span><span class="${r[1]?"y":"n"}">${r[1]?esc(fmt(r[1])):"not yet"}</span></div>`).join("");
+  const nl=k=>{const[t,v]=k.split(":");const c=GAL.find(g=>v&&v.startsWith(g.k));if(!c)return "Her note";if(t==="m")return `Her line for ${c.name}`;if(t==="q"){const m=c.m[+v.split("-")[1]];return `${c.name} · ${m?m.q:"her answer"}`}return `Her note on a photo · ${c.name} #${+v.slice(-2)}`};
+  h+=Object.keys(S.notes).filter(k=>S.notes[k]&&k.includes(":")).sort().map(k=>`<div><span>${esc(nl(k))}</span><span></span><span class="note">${esc(S.notes[k])}</span></div>`).join("");
+  h+=(S.wishes||[]).map(w=>`<div><span>Her wish on a shooting star</span><span class="y">${esc(fmt(w.t))}</span><span class="note">${esc(w.w)}</span></div>`).join("");
+  h+=Object.keys(S.envs||{}).sort().map(i=>`<div><span>Opened: open when ${esc(ENVS[i][0])}</span><span class="y">${esc(fmt(S.envs[i]))}</span></div>`).join("");
+  h+=Object.keys(S.promises).sort((a,b)=>a-b).map(i=>`<div><span>Redeemed: ${esc(PROMISES[i])}</span><span class="y">${esc(fmt(S.promises[i]))}</span></div>`).join("");
+  h+=`<div><span>Unlocked 2027</span><span class="${S.calendar?"y":"n"}">${S.calendar?esc(fmt(S.calendar)):"not yet"}</span></div>`;$("#trl").innerHTML=h}
+$("#trBack").onclick=()=>go("gate");
+let rArm=false;$("#resetAll").onclick=()=>{if(!rArm){rArm=true;$("#resetAll").textContent="Tap again to erase everything";$("#resetMsg").textContent="This clears all letters, notes, promises and the calendar, on every device.";return}
+  rArm=false;S=blank();S.reset=now();save();blown=false;cut=false;drawCake();dayBuilt=false;if($("#env2"))$("#env2").classList.remove("open"),$("#envwrap").classList.remove("gone");extraBuilt=false;clearInterval(cTimer);calBuilt=false;fk=0;Stage.setLetters(0);$("#resetAll").textContent="Start from zero";$("#resetMsg").textContent="Done. Everything starts fresh from the beginning.";renderTrack()};
+
+/* ================= FX: sparkles, bursts, fireworks ================= */
+const fx=$("#fx"),fc=fx.getContext("2d");let parts=[],rockets=[],fwUntil=0,fxOn=false;
+const fitFx=()=>{const d=Math.min(2,devicePixelRatio||1);fx.width=innerWidth*d;fx.height=innerHeight*d;fc.setTransform(d,0,0,d,0,0)};fitFx();addEventListener("resize",fitFx);
+const COLS=["#e8c27a","#f6e2b3","#5b8cff","#9db8ff","#ff8fb3","#ffffff"];
+function add(x,y,n,sp,life){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=Math.random()*sp;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,L:life*(0.6+Math.random()*.6),c:COLS[Math.floor(Math.random()*COLS.length)],s:1+Math.random()*2})}start()}
+function sparkle(x,y,n){add(x,y,n,3,50)}
+function burst(x,y,n){add(x,y,n,9,80)}
+function fireworks(ms){fwUntil=Math.max(fwUntil,performance.now()+ms);start()}
+function start(){if(reduceM)return;if(!fxOn){fxOn=true;requestAnimationFrame(tick)}}
+function tick(T){fc.globalCompositeOperation="destination-out";fc.fillStyle="rgba(0,0,0,.22)";fc.fillRect(0,0,innerWidth,innerHeight);fc.globalCompositeOperation="lighter";
+  if(T<fwUntil&&Math.random()<.06)rockets.push({x:innerWidth*(.15+Math.random()*.7),y:innerHeight,vy:-(9+Math.random()*4),ty:innerHeight*(.15+Math.random()*.3)});
+  rockets=rockets.filter(r=>{fc.strokeStyle="#f6e2b3";fc.lineWidth=1.6;fc.beginPath();fc.moveTo(r.x,r.y);r.y+=r.vy;fc.lineTo(r.x,r.y);fc.stroke();if(r.y<=r.ty){const c=COLS[Math.floor(Math.random()*COLS.length)];for(let i=0;i<70;i++){const a=i/70*6.28,v=2+Math.random()*3.5;parts.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,L:60+Math.random()*30,c,s:1.4})}return false}return true});
+  for(const p of parts){p.vy+=.05;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.l++;fc.globalAlpha=Math.max(0,1-p.l/p.L);fc.fillStyle=p.c;fc.beginPath();fc.arc(p.x,p.y,p.s,0,7);fc.fill()}fc.globalAlpha=1;
+  parts=parts.filter(p=>p.l<p.L);
+  if(parts.length||rockets.length||T<fwUntil)requestAnimationFrame(tick);else{fxOn=false;fc.globalCompositeOperation="source-over";fc.clearRect(0,0,innerWidth,innerHeight)}}
+
+/* ================= 3D STAGE ================= */
+const Stage=(()=>{const api={bow(){},setLetters(){},reveal(){},pause(){}};if(!window.THREE){$("#fallback").style.display="block";return api}
+ try{
+  const R=new THREE.WebGLRenderer({canvas:$("#stage"),antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputEncoding=THREE.sRGBEncoding;
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x070e24,12,26);const cam=new THREE.PerspectiveCamera(40,1,.1,100);
+  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:0},o));
+  const GOLD=M(0xe8c27a,{metalness:.85,roughness:.28}),SKIN=M(0xc68b66,{roughness:.8}),SKIN2=M(0xa6704f,{roughness:.8}),DARK=M(0x1a1412),WHITE=M(0xf3f0e8,{roughness:.85}),BLUE=M(0x3f6fd8,{roughness:.75}),LBLUE=M(0xa9c6ff,{roughness:.8});
+  const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o};
+  scene.add(new THREE.HemisphereLight(0x9cbcff,0x0a0f25,.85));const key=new THREE.DirectionalLight(0xfff1d6,1.05);key.position.set(3,6,5);scene.add(key);
+  const glow=new THREE.PointLight(0xe8c27a,1.3,9);glow.position.set(.8,2.6,.2);scene.add(glow);const rim=new THREE.PointLight(0x6f9cff,1.1,10);rim.position.set(-3,3,-3);scene.add(rim);
+  const world=new THREE.Group();scene.add(world);
+  world.add(mesh(new THREE.CylinderGeometry(3.6,3.9,.35,72),M(0x0f2150,{roughness:.35,metalness:.35}),0,.17,0));
+  const ring=mesh(new THREE.TorusGeometry(3.62,.035,8,120),GOLD,0,.35,0);ring.rotation.x=Math.PI/2;world.add(ring);
+  const th=new THREE.Group();th.position.set(.9,.35,-1.1);th.rotation.y=-.25;world.add(th);
+  th.add(mesh(new THREE.BoxGeometry(1.5,.5,1.1),M(0x1a3786),0,.25,0));th.add(mesh(new THREE.BoxGeometry(1.5,2.4,.18),M(0x1a3786),0,1.4,-.5));
+  th.add(mesh(new THREE.TorusGeometry(.75,.05,8,40,Math.PI),GOLD,0,2.6,-.5));th.add(mesh(new THREE.BoxGeometry(1.56,.06,1.16),GOLD,0,.52,0));
+  [-.75,.75].forEach(x=>th.add(mesh(new THREE.CylinderGeometry(.05,.05,2.4,12),GOLD,x,1.4,-.5)));
+  const Q=new THREE.Group();Q.position.set(.75,.35,-.35);Q.rotation.y=-.45;world.add(Q);
+  const prof=[];for(let i=0;i<=24;i++){const t=i/24;prof.push(new THREE.Vector2(.78-.46*Math.pow(t,.8)+.04*Math.sin(t*9)*(1-t),t*2.0))}
+  Q.add(mesh(new THREE.LatheGeometry(prof,56),BLUE));
+  for(let i=0;i<70;i++){const t=Math.random()*.9,a=Math.random()*6.28,r=.78-.46*Math.pow(t,.8)+.01;Q.add(mesh(new THREE.SphereGeometry(.026,6,6),i%3?LBLUE:WHITE,Math.cos(a)*r,t*2,Math.sin(a)*r))}
+  Q.add(mesh(new THREE.CylinderGeometry(.36,.5,.62,32,1,true),BLUE,0,2.05,0));
+  Q.add(mesh(new THREE.SphereGeometry(.28,32,24),SKIN,0,2.42,0));
+  const hood=mesh(new THREE.SphereGeometry(.355,32,24,Math.PI/2+.75,Math.PI*2-1.5,0,Math.PI*.78),BLUE.clone(),0,2.43,0);hood.material.side=THREE.DoubleSide;Q.add(hood);
+  [-.1,.1].forEach(x=>{Q.add(mesh(new THREE.SphereGeometry(.033,10,8),DARK,x,2.46,.25));Q.add(mesh(new THREE.SphereGeometry(.05,10,8),M(0xff8fa8,{transparent:true,opacity:.5}),x*1.55,2.37,.22))});
+  const sm=mesh(new THREE.TorusGeometry(.072,.014,8,16,Math.PI),M(0x7a2235),0,2.35,.265);sm.rotation.z=Math.PI;Q.add(sm);
+  const crown=new THREE.Group();crown.position.y=2.8;Q.add(crown);const cr=mesh(new THREE.TorusGeometry(.2,.03,8,32),GOLD);cr.rotation.x=Math.PI/2;crown.add(cr);
+  const gemM=M(0x5f9bff,{emissive:0x2a5bd0,emissiveIntensity:.6});
+  for(let i=0;i<7;i++){const a=i/7*6.28;crown.add(mesh(new THREE.ConeGeometry(.04,.15,8),GOLD,Math.cos(a)*.2,.085,Math.sin(a)*.2));crown.add(mesh(new THREE.SphereGeometry(.022,8,8),gemM,Math.cos(a)*.2,.18,Math.sin(a)*.2))}
+  const H=new THREE.Group();H.position.set(-1.15,.35,.75);H.rotation.y=1.05;world.add(H);
+  [-.14,.14].forEach(x=>{H.add(mesh(new THREE.CylinderGeometry(.11,.12,.85,14),WHITE,x,.43,0));H.add(mesh(new THREE.BoxGeometry(.2,.1,.32),M(0x5a3b2a),x,.05,.06))});
+  const up=new THREE.Group();up.position.y=.85;H.add(up);
+  up.add(mesh(new THREE.CylinderGeometry(.33,.44,1.35,28),WHITE,0,.62,0));
+  const col=mesh(new THREE.TorusGeometry(.17,.025,8,24),GOLD,0,1.3,0);col.rotation.x=Math.PI/2;up.add(col);
+  for(let i=0;i<5;i++)up.add(mesh(new THREE.SphereGeometry(.02,8,8),GOLD,0,1.2-i*.16,.355+i*.023));
+  up.add(mesh(new THREE.SphereGeometry(.29,32,24),SKIN2,0,1.6,0));
+  up.add(mesh(new THREE.SphereGeometry(.298,24,16,0,Math.PI*2,0,Math.PI*.42),DARK,0,1.62,-.02));
+  up.add(mesh(new THREE.CylinderGeometry(.26,.29,.19,28),GOLD,0,1.83,-.02));
+  up.add(mesh(new THREE.SphereGeometry(.297,24,16,Math.PI*.12,Math.PI*.76,Math.PI*.56,Math.PI*.3),DARK,0,1.6,.005));
+  const GL=M(0xd8dde8,{metalness:.7,roughness:.25});[-.1,.1].forEach(x=>{up.add(mesh(new THREE.TorusGeometry(.075,.011,8,24),GL,x,1.65,.275));up.add(mesh(new THREE.SphereGeometry(.03,8,8),DARK,x,1.65,.255))});
+  up.add(mesh(new THREE.BoxGeometry(.06,.011,.011),GL,0,1.66,.285));
+  const hs=mesh(new THREE.TorusGeometry(.078,.015,8,16,Math.PI),M(0xffffff),0,1.53,.27);hs.rotation.z=Math.PI;up.add(hs);
+  const armL=new THREE.Group();armL.position.set(-.38,1.22,0);up.add(armL);armL.add(mesh(new THREE.CylinderGeometry(.08,.09,.8,12),WHITE,0,-.4,0));armL.add(mesh(new THREE.SphereGeometry(.08,10,8),SKIN2,0,-.82,0));armL.rotation.z=.15;
+  const armR=new THREE.Group();armR.position.set(.38,1.22,0);up.add(armR);armR.add(mesh(new THREE.CylinderGeometry(.08,.09,.8,12),WHITE,0,-.4,0));armR.add(mesh(new THREE.SphereGeometry(.08,10,8),SKIN2,0,-.82,0));
+  const rose=new THREE.Group();rose.position.set(0,-.86,.05);armR.add(rose);rose.add(mesh(new THREE.CylinderGeometry(.012,.012,.45,6),M(0x2f8a3e),0,-.15,.12));const rb=mesh(new THREE.SphereGeometry(.09,12,10),M(0xd3163a,{roughness:.5}),0,.08,.12);rb.scale.y=1.2;rose.add(rb);rose.rotation.x=-1.2;
+  armR.rotation.x=-1.1;armR.rotation.z=-.15;
+  const orbs=[];for(let i=0;i<8;i++){const o=mesh(new THREE.SphereGeometry(.07,16,12),M(0x24345f,{emissive:0x000000}));world.add(o);orbs.push(o)}
+  const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<800;i++){const r=14+Math.random()*8,a=Math.random()*6.28,b=Math.random()*1.4;sp.push(Math.cos(a)*Math.cos(b)*r,Math.sin(b)*r+1,Math.sin(a)*Math.cos(b)*r)}sg.setAttribute("position",new THREE.Float32BufferAttribute(sp,3));
+  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfe0ff,size:.05})));
+  const pet=[],pg=new THREE.PlaneGeometry(.08,.055),pm=[M(0xffb6cc,{side:THREE.DoubleSide}),M(0xa9c6ff,{side:THREE.DoubleSide}),M(0xf6e2b3,{side:THREE.DoubleSide})];
+  for(let i=0;i<90;i++){const p=mesh(pg,pm[i%3],(Math.random()-.5)*8,Math.random()*7,(Math.random()-.5)*6);p.userData={v:.25+Math.random()*.35,s:Math.random()*3,w:Math.random()*2};scene.add(p);pet.push(p)}
+  let bowT=-10,lit=S.letters.filter(Boolean).length,rot=0,drag=null,rotV=0,paused=false,revT=-100,zoom=0;
+  api.bow=()=>{bowT=performance.now()/1000};api.setLetters=n=>{lit=n};api.reveal=()=>{revT=performance.now()/1000;lit=8;bowT=revT+1};api.pause=p=>{paused=p};
+  const cv=$("#stage");cv.addEventListener("pointerdown",e=>{drag=e.clientX});addEventListener("pointerup",()=>drag=null);addEventListener("pointermove",e=>{if(drag!=null){rotV=(e.clientX-drag)*.006;rot+=rotV;drag=e.clientX}});
+  let port=false;const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;port=w/h<.8;cam.fov=port?52:40;cam.updateProjectionMatrix()};size();addEventListener("resize",size);
+  const loop=()=>{requestAnimationFrame(loop);if(paused)return;const t=performance.now()/1000;
+    if(drag==null){rotV*=.95;rot+=rotV;if(!reduceM)rot+=(Math.sin(t*.15)*.35-rot)*.003}world.rotation.y=rot;
+    const rv=t-revT;zoom+=(((rv>0&&rv<22)?1:0)-zoom)*.02;
+    const cz=(port?9.8:9.2)-zoom*(port?4:3.8),cy=(port?3.1:2.7)+zoom*.2;cam.position.set(zoom*.6,cy,cz);cam.lookAt(zoom*.5,(port?1.9:1.5)+zoom*.6,0);
+    const b=t-bowT,bow=b>0&&b<2.2?Math.sin(b/2.2*Math.PI):(reduceM?0:Math.max(0,Math.sin(t*.9))*.08);up.rotation.x=bow*.55;armL.rotation.x=-bow*.9;
+    Q.position.y=.35+(reduceM?0:Math.sin(t*1.3)*.015);crown.rotation.y=t*(.4+zoom*1.5);crown.position.y=2.8+zoom*.08*Math.sin(t*2);gemM.emissiveIntensity=.6+zoom*1.4;
+    orbs.forEach((o,i)=>{const a=i/8*6.28+t*.25;o.position.set(Math.cos(a)*2.4,2.6+Math.sin(t+i)*.12,Math.sin(a)*2.4-.2);const on=i<lit;o.material.color.setHex(on?0xe8c27a:0x24345f);o.material.emissive.setHex(on?0x7a5200:0x000000)});
+    if(!reduceM)pet.forEach(p=>{p.position.y-=p.userData.v*.016*(1+zoom*2);p.position.x+=Math.sin(t+p.userData.s)*.004;p.rotation.x+=.02*p.userData.w;p.rotation.y+=.015;if(p.position.y<.3)p.position.y=7});
+    glow.intensity=1.2+Math.sin(t*2)*.25+zoom*1.5;R.render(scene,cam)};requestAnimationFrame(loop);
+ }catch(e){$("#fallback").style.display="block"}
+ return api})();
+}
+</script>
+</body>
+</html>
